@@ -1167,4 +1167,96 @@ export const UPCOMING_PLANS: Record<string, DayPlan> = {
     },
     "12:30",
   ),
+  "2026-11-23": fullDay(
+    {
+      material: "Monday • Day 52 double-sided angles sheet",
+      extraMaterials: ["World • Monday Flint water sheet"],
+      deeper:
+        "Read “Extra” at the bottom of the lesson: find a right, acute, and obtuse angle in the room.",
+      introduction: {
+        newToday: "Angles add up: 180° in a triangle, 180° on a line, 360° in a quadrilateral.",
+        buildsOn: "Day 49's triangles: today is about their corners, not their area.",
+        whyItMatters:
+          "Roofs, ramps, and anything you build have to meet at the right angle.",
+      },
+      learn: {
+        title: "Three totals",
+        read: "Read the lesson and copy the table of three totals.",
+        readDone: "You can say all 3 totals without looking.",
+        example:
+          "Copy the 3 examples (triangle, line, quadrilateral), writing each subtraction.",
+        exampleDone: "3 complete examples are written.",
+        practice:
+          "Do only the 4 problems marked GUIDED on the sheet (1, 5, 9, 10).",
+        practiceDone: "Each GUIDED answer shows its first step.",
+      },
+      practice: {
+        title: "One shape at a time",
+        finish: "Finish the other 8 problems: triangles, then lines, then quadrilaterals.",
+        finishDone: "All 12 answers are written with their work.",
+        check: "Check with the answer side.",
+        checkDone: "Every answer is marked right or circled without copying.",
+        correct: "Redo each miss and name which total you used: 180 or 360.",
+        correctDone: "Every miss has a corrected answer with work.",
+      },
+      apply: {
+        title: "World: Flint's water",
+        review:
+          "Read the World block. Find Michigan and Flint on a map.",
+        reviewDone: "You can say why the water became dangerous.",
+        task: "Complete Monday's World sheet.",
+        taskDone: "Every World question has an answer.",
+        explain:
+          "Write one sentence on why it mattered that officials ignored the residents.",
+        explainDone: "One complete sentence gives a reason.",
+      },
+    },
+    "12:30-tv",
+  ),
+  "2026-11-24": fullDay(
+    {
+      material: "Tuesday • Day 53 double-sided right-triangle sheet",
+      extraMaterials: ["World • Tuesday evolution sheet"],
+      deeper:
+        "Read “Extra” at the bottom of the lesson: draw a 3-4-5 triangle and measure it.",
+      introduction: {
+        newToday: "The Pythagorean theorem: a² + b² = c² in a right triangle.",
+        buildsOn: "Yesterday's angles: a right angle is the 90° corner.",
+        whyItMatters:
+          "Diagonals, ladders, and screen sizes all use this rule.",
+      },
+      learn: {
+        title: "The long side",
+        read: "Read the lesson and label legs and hypotenuse on a sketch.",
+        readDone: "You can say which side is c.",
+        example:
+          "Copy the 3 examples (3-4-5, 6-8-10, missing leg), writing each square.",
+        exampleDone: "3 complete examples are written.",
+        practice:
+          "Do only the 4 problems marked GUIDED on the sheet (1, 5, 9, 10).",
+        practiceDone: "Each GUIDED answer shows its first step.",
+      },
+      practice: {
+        title: "Square, then unsquare",
+        finish: "Finish the other 8 problems: hypotenuse, then missing leg, then checks.",
+        finishDone: "All 12 answers are written with their work.",
+        check: "Check with the answer side.",
+        checkDone: "Every answer is marked right or circled without copying.",
+        correct: "Redo each miss: square first, then take the square root.",
+        correctDone: "Every miss has a corrected answer with work.",
+      },
+      apply: {
+        title: "World: Darwin and evolution",
+        review:
+          "Read the World block. Find the Galápagos Islands and Ecuador on a map.",
+        reviewDone: "You can say what natural selection means.",
+        task: "Complete Tuesday's World sheet.",
+        taskDone: "Every World question has an answer.",
+        explain:
+          "Write one sentence on why social Darwinism is not science.",
+        explainDone: "One complete sentence gives a reason.",
+      },
+    },
+    "12:30-tv",
+  ),
 };

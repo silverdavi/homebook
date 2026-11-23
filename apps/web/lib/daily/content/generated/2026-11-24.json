@@ -1,0 +1,245 @@
+{
+  "date": "2026-11-24",
+  "generator": "content/daily/generate/random_days.py",
+  "seed": 1472368897530216154,
+  "a": {
+    "hyp": [
+      [
+        9,
+        40
+      ],
+      [
+        9,
+        12
+      ],
+      [
+        5,
+        12
+      ],
+      [
+        7,
+        24
+      ],
+      [
+        12,
+        16
+      ],
+      [
+        6,
+        8
+      ],
+      [
+        15,
+        20
+      ],
+      [
+        16,
+        30
+      ]
+    ],
+    "leg": [
+      [
+        39,
+        15
+      ],
+      [
+        26,
+        10
+      ],
+      [
+        35,
+        21
+      ],
+      [
+        30,
+        18
+      ]
+    ]
+  },
+  "b": {
+    "hyp": [
+      [
+        3,
+        4
+      ],
+      [
+        12,
+        35
+      ],
+      [
+        15,
+        20
+      ],
+      [
+        7,
+        24
+      ],
+      [
+        16,
+        30
+      ],
+      [
+        15,
+        36
+      ],
+      [
+        12,
+        16
+      ],
+      [
+        21,
+        28
+      ]
+    ],
+    "leg": [
+      [
+        30,
+        18
+      ],
+      [
+        29,
+        20
+      ],
+      [
+        13,
+        5
+      ],
+      [
+        41,
+        9
+      ]
+    ]
+  },
+  "order": {
+    "a-g1": [
+      1,
+      2,
+      3,
+      0
+    ],
+    "a-g2": [
+      3,
+      0,
+      2,
+      1
+    ],
+    "a-h1": [
+      0,
+      3,
+      1,
+      2
+    ],
+    "a-h2": [
+      0,
+      3,
+      2,
+      1
+    ],
+    "a-k1": [
+      1,
+      3,
+      2,
+      0
+    ],
+    "a-k2": [
+      2,
+      3,
+      1,
+      0
+    ],
+    "b-g1": [
+      3,
+      2,
+      1,
+      0
+    ],
+    "b-g2": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "b-h1": [
+      1,
+      3,
+      0,
+      2
+    ],
+    "b-h2": [
+      1,
+      0,
+      3,
+      2
+    ],
+    "b-k1": [
+      3,
+      0,
+      2,
+      1
+    ],
+    "b-k2": [
+      0,
+      1,
+      3,
+      2
+    ]
+  },
+  "practice": {
+    "problems": [
+      [
+        "Right triangle, legs 21 and 28. Hypotenuse?",
+        "35"
+      ],
+      [
+        "Right triangle, legs 6 and 8. Hypotenuse?",
+        "10"
+      ],
+      [
+        "Right triangle, legs 20 and 21. Hypotenuse?",
+        "29"
+      ],
+      [
+        "Right triangle, legs 5 and 12. Hypotenuse?",
+        "13"
+      ],
+      [
+        "Right triangle, hypotenuse 20, one leg 12. Other leg?",
+        "16"
+      ],
+      [
+        "Right triangle, hypotenuse 34, one leg 16. Other leg?",
+        "30"
+      ],
+      [
+        "Right triangle, hypotenuse 41, one leg 9. Other leg?",
+        "40"
+      ],
+      [
+        "Right triangle, hypotenuse 17, one leg 8. Other leg?",
+        "15"
+      ],
+      [
+        "Is 16-30-34 a right triangle? yes or no",
+        "yes"
+      ],
+      [
+        "Is 5-5-8 a right triangle? yes or no",
+        "no"
+      ],
+      [
+        "Is 6-8-10 a right triangle? yes or no",
+        "yes"
+      ],
+      [
+        "Is 6-7-10 a right triangle? yes or no",
+        "no"
+      ]
+    ],
+    "guided": {
+      "1": "21² + 28² = __; then square root",
+      "5": "20² − 12² = __; then square root",
+      "9": "check a² + b² against c²",
+      "10": "check a² + b² against c²"
+    }
+  }
+}

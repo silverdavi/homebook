@@ -558,6 +558,86 @@ def negative_practice(rng):
     return problems, guided
 
 
+
+# ---------- angles ----------
+def angle_set(rng):
+    def pair():
+        a = rng.randrange(30, 80)
+        b = rng.randrange(30, 150 - a)
+        return [a, b]
+
+    def quad():
+        while True:
+            a, b, c = [rng.randrange(40, 121) for _ in range(3)]
+            d = 360 - a - b - c
+            if 40 <= d <= 140:
+                return [a, b, c]
+
+    return {"tri": [pair() for _ in range(4)], "line": rng.sample(range(30, 151), 4), "quad": [quad() for _ in range(4)]}
+
+
+def angle_practice(rng):
+    v = angle_set(rng)
+    problems = (
+        [(f"Triangle: {a}° and {b}°. Third angle?", f"{180 - a - b}°") for a, b in v["tri"]]
+        + [(f"Straight line, one angle {a}°. The other?", f"{180 - a}°") for a in v["line"]]
+        + [(f"Quad: {a}°, {b}°, {c}°. The fourth?", f"{360 - a - b - c}°") for a, b, c in v["quad"]]
+    )
+    a1, b1 = v["tri"][0]
+    line5 = v["line"][0]
+    a9, b9, c9 = v["quad"][0]
+    a10, b10, c10 = v["quad"][1]
+    guided = {
+        1: f"180 − {a1} − {b1} = __",
+        5: f"180 − {line5} = __",
+        9: f"360 − {a9} − {b9} − {c9}",
+        10: f"360 − {a10} − {b10} − {c10}",
+    }
+    return problems, guided
+
+
+TRIPLES = [(3, 4, 5), (5, 12, 13), (8, 15, 17), (7, 24, 25), (20, 21, 29), (6, 8, 10), (9, 12, 15), (9, 40, 41), (12, 35, 37), (12, 16, 20), (15, 20, 25), (15, 36, 39), (18, 24, 30), (16, 30, 34), (21, 28, 35), (10, 24, 26)]
+
+
+def pyth_set(rng):
+    pool = rng.sample(TRIPLES, 12)
+    return {"hyp": [[a, b] for a, b, c in pool[:8]], "leg": [[c, a] for a, b, c in pool[8:]]}
+
+
+def _c(a, b):
+    for x, y, z in TRIPLES:
+        if (a, b) in ((x, y), (y, x)):
+            return z
+    raise ValueError((a, b))
+
+
+def _leg(c, a):
+    for x, y, z in TRIPLES:
+        if z == c and a in (x, y):
+            return y if a == x else x
+    raise ValueError((c, a))
+
+
+def pyth_practice(rng):
+    v = pyth_set(rng)
+    checks = rng.sample(TRIPLES, 2) + [(5, 5, 8), (6, 7, 10)]
+    rng.shuffle(checks)
+    problems = (
+        [(f"Right triangle, legs {a} and {b}. Hypotenuse?", str(_c(a, b))) for a, b in v["hyp"][:4]]
+        + [(f"Right triangle, hypotenuse {c}, one leg {a}. Other leg?", str(_leg(c, a))) for c, a in v["leg"]]
+        + [(f"Is {a}-{b}-{c} a right triangle? yes or no", "yes" if a * a + b * b == c * c else "no") for a, b, c in checks]
+    )
+    a1, b1 = v["hyp"][0]
+    c5, a5 = v["leg"][0]
+    guided = {
+        1: f"{a1}² + {b1}² = __; then square root",
+        5: f"{c5}² − {a5}² = __; then square root",
+        9: f"check a² + b² against c²",
+        10: f"check a² + b² against c²",
+    }
+    return problems, guided
+
+
 KINDS = {
     "2026-10-29": (scale_set, scale_practice),
     "2026-10-30": (average_set, average_practice),
@@ -573,6 +653,8 @@ KINDS = {
     "2026-11-18": (triangle_set, triangle_practice),
     "2026-11-19": (circle_set, circle_practice),
     "2026-11-20": (negative_set, negative_practice),
+    "2026-11-23": (angle_set, angle_practice),
+    "2026-11-24": (pyth_set, pyth_practice),
 }
 
 

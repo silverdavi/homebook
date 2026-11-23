@@ -14,6 +14,7 @@ import {
   WEEK11,
   WEEK12,
   WEEK13,
+  WEEK14,
 } from "@/lib/daily/week";
 import { gradeOne } from "@/lib/daily/grading";
 import type { Question, RawAnswer } from "@/lib/daily/types";
@@ -45,7 +46,7 @@ function correctRaw(q: Question): RawAnswer {
 }
 
 describe("WEEK structure", () => {
-  it("has every day across twelve weeks", () => {
+  it("has every day across fourteen weeks", () => {
     expect(WEEK1).toHaveLength(4);
     expect(WEEK2).toHaveLength(4);
     expect(WEEK3).toHaveLength(4);
@@ -59,7 +60,8 @@ describe("WEEK structure", () => {
     expect(WEEK11).toHaveLength(5);
     expect(WEEK12).toHaveLength(3);
     expect(WEEK13.length).toBeGreaterThanOrEqual(1);
-    expect(WEEK).toHaveLength(43 + WEEK13.length);
+    expect(WEEK14.length).toBeGreaterThanOrEqual(1);
+    expect(WEEK).toHaveLength(43 + WEEK13.length + WEEK14.length);
   });
 
   it("days are in chronological order with unique dates", () => {

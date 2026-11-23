@@ -112,7 +112,26 @@ MATH = {
                  "Three numbers: count the minus signs. Even → +.  Odd → −."),
         495,
     ),
+    "2026-11-23": (
+        sheets.Sheet("2026-11-23", 52, "Angles that add up", "angles",
+                     "Triangle and straight line: 180°.   Quadrilateral: 360°.", []),
+        examples("Triangle 50° and 60°  →  180 − 50 − 60 = 70°",
+                 "Straight line split by 40°  →  180 − 40 = 140°",
+                 "Quadrilateral 90°, 80°, 70°  →  360 − 240 = 120°",
+                 "Right = 90°. Acute is smaller. Obtuse is between 90° and 180°."),
+        495,
+    ),
+    "2026-11-24": (
+        sheets.Sheet("2026-11-24", 53, "The Pythagorean theorem", "right-triangles",
+                     "Right triangle: a² + b² = c².  c is the hypotenuse, the longest side.", []),
+        examples("Legs 3 and 4  →  9 + 16 = 25 = 5²  →  hypotenuse 5",
+                 "Legs 6 and 8  →  3-4-5 doubled  →  hypotenuse 10",
+                 "Hypotenuse 13, leg 5  →  169 − 25 = 144 = 12²  →  other leg 12",
+                 "Check: shorter² + shorter² = longest².  6-7-10 fails: 85 ≠ 100."),
+        495,
+    ),
 }
+
 
 WORLD = {
     "2026-11-09": (
@@ -219,7 +238,34 @@ WORLD = {
          ("Malala's country", "Pakistan"), ("Age Malala won the Nobel", "17"),
          ("Only UN member not to ratify", "United States"), ("Children not in school", "About 250 million")],
     ),
+    "2026-11-23": (
+        "2026-11-23-world-flint.pdf", "MONDAY  •  WORLD  •  FLINT'S WATER", "A city told its water was safe",
+        [("Flint", "Michigan", "switched to the Flint River in April 2014"),
+         ("The reason", "save money", "an emergency manager, not the voters"),
+         ("The pipes", "old, protective coat eaten", "lead leached into the water"),
+         ("Dr. Hanna-Attisha", "pediatrician", "proved children's blood lead rose")],
+        "2016: a state of emergency",
+        ["About 100,000 people drank the water  •  no safe amount of lead for a child",
+         "Environmental justice: poor communities and communities of color are hit first"],
+        [("State", "Michigan"), ("Year of the switch", "2014"),
+         ("Metal in the water", "Lead"), ("Who proved the harm to children", "Dr. Mona Hanna-Attisha"),
+         ("People affected", "About 100,000"), ("Year of the emergency", "2016")],
+    ),
+    "2026-11-24": (
+        "2026-11-24-world-evolution.pdf", "TUESDAY  •  WORLD  •  EVOLUTION", "Published November 24, 1859",
+        [("Darwin", "England", "sailed on the Beagle, 1831–1836"),
+         ("Galápagos", "Ecuador", "finches and tortoises differed by island"),
+         ("Natural selection", "helpful traits", "passed on because those living things survive"),
+         ("Social Darwinism", "a misuse", "used to justify racism and empire")],
+        "Evidence: fossils, shared DNA, change we can watch",
+        ["Humans are one branch, not the top of a ladder",
+         "Evolution does not rank people and does not say survival is morally right"],
+        [("Date of the book", "November 24, 1859"), ("Darwin's country", "England"),
+         ("Length of the voyage", "5 years"), ("Islands he studied", "Galápagos"),
+         ("The real mechanism", "Natural selection"), ("The misuse, not science", "Social Darwinism")],
+    ),
 }
+
 
 
 def build(date):
