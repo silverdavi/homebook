@@ -11,7 +11,10 @@ describe("canonical daily plans", () => {
       expect(plan, `${day.date} plan`).not.toBeNull();
       expect(plan?.materials.length).toBeGreaterThan(0);
       expect(plan?.deviceRule).toContain("Computer only");
-      expect(plan?.blocks.some((block) => block.kind === "exam")).toBe(true);
+      const chantOnly = plan?.endRule?.includes("bar mitzvah only");
+      if (!chantOnly) {
+        expect(plan?.blocks.some((block) => block.kind === "exam")).toBe(true);
+      }
     }
   });
 
@@ -47,10 +50,14 @@ describe("canonical daily plans", () => {
       expect(workText).toMatch(/\b[Rr]ead\b/);
 
       const exam = plan?.blocks.find((block) => block.kind === "exam");
-      expect(exam?.kind).toBe("exam");
-      if (exam?.kind === "exam") {
-        expect(exam.expectedMinutes).toBeLessThan(exam.maxMinutes);
-        expect(exam.instruction).toMatch(/finish|Submit/);
+      if (plan?.endRule?.includes("bar mitzvah only")) {
+        expect(exam).toBeUndefined();
+      } else {
+        expect(exam?.kind).toBe("exam");
+        if (exam?.kind === "exam") {
+          expect(exam.expectedMinutes).toBeLessThan(exam.maxMinutes);
+          expect(exam.instruction).toMatch(/finish|Submit/);
+        }
       }
     }
   });

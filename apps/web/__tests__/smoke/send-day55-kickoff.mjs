@@ -3,11 +3,11 @@ import { runKickoff } from "./kickoff-helper.mjs";
 
 await runKickoff({
   date: "2026-12-01",
-  subject: "Day 55 — minutes on a clock. Morning ends at 12:00.",
-  topic: "Half the morning is Exodus 36:19: learn mahapach, pashta, and zakef katan, then hum the verse and record once. School is minutes between two times.",
-  material: "Today's short sheet, from the printer. The bar mitzvah page is thesilvers.app/bar-mitzvah",
-  note: "You have been doing great. The last stretch was a lot of new math, and you kept showing up for it. This morning is gentler on purpose.",
-  reminder: "an hour is 60 minutes, not 100.",
+  subject: "Day 55 — bar mitzvah only. You pick the verse.",
+  topic: "The whole morning is chanting. Start wherever you want. A good order is Exodus 36:8 first, then one take you want Dad to hear.",
+  material: "No school sheet unless you want one. The bar mitzvah page is thesilvers.app/bar-mitzvah",
+  note: "You asked for a day that is only bar mitzvah, and this is that day. The school lesson is on the page if you change your mind. You don't have to. When you have a take you like, press Send to Dad.",
+  reminder: "36:8 is the first verse of the aliyah. One take is enough.",
   endRule:
-    "The morning is 9:30 to 12:00. Half is bar mitzvah chanting, half is school. At 12:00 the day is done.",
+    "This morning is bar mitzvah only, 9:30 to 12:00. At 12:00 the day is done.",
 });

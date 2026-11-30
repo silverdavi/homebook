@@ -45,6 +45,63 @@ interface Copy {
  */
 type Ending = "1:00" | "12:30-tv" | "12:30";
 
+/** A morning that is only the bar mitzvah chant. School stays on the page and is not on the clock. */
+function chantOnly(copy: Copy): DayPlan {
+  return {
+    startTime: "9:30",
+    scheduledEndTime: "12:00",
+    phoneUntil: "12:00",
+    deviceRule:
+      "Phone away. Computer only for thesilvers.app/bar-mitzvah. The morning ends at 12:00.",
+    endRule:
+      "This morning is bar mitzvah only, 9:30 to 12:00. The school lesson is on this page if you want it. You don't have to.",
+    materials: [copy.material, ...(copy.extraMaterials ?? []), "Pencil"],
+    fromDad: copy.fromDad,
+    finishedEarly: {
+      deeper: copy.deeper,
+      life: ["You finished. That counts.", "Send Dad the take you like, if you haven't.", "Go outside if you want."],
+    },
+    introduction: copy.introduction,
+    blocks: [
+      {
+        kind: "work",
+        time: "9:30–10:45",
+        title: "Bar mitzvah — start where you want",
+        steps: [
+          {
+            minutes: 40,
+            task: "Exodus 36:8, the first verse of the aliyah. Read the words, listen once, hum, then one recording on thesilvers.app/bar-mitzvah.",
+            doneWhen: "One take of 36:8 is recorded, or you decided a different verse.",
+          },
+          {
+            minutes: 35,
+            task: "If 36:8 felt okay, sing 36:16, 36:10, and 36:18 once each. If it didn't, stay with 36:8.",
+            doneWhen: "You sang the verses you picked.",
+          },
+        ],
+      },
+      { kind: "break", time: "10:45–10:55", title: "Break. Stretch. No phone." },
+      {
+        kind: "work",
+        time: "10:55–12:00",
+        title: "One take for Dad",
+        steps: [
+          {
+            minutes: 40,
+            task: "Pick the verse you want Dad to hear. Read it, listen once, and record one take you like.",
+            doneWhen: "One take you are willing to send is recorded.",
+          },
+          {
+            minutes: 25,
+            task: "Press Send to Dad on that take. Then the morning is over, even if the clock is before 12:00.",
+            doneWhen: "The take is sent, or you decided to keep it.",
+          },
+        ],
+      },
+    ],
+  };
+}
+
 /** Half the morning is the bar mitzvah chant, in the same four blocks as the 20-minute plan, stretched. School is the other half. The day ends at 12:00. */
 function halfMorning(
   copy: Copy,
@@ -1387,18 +1444,18 @@ export const UPCOMING_PLANS: Record<string, DayPlan> = {
         explainDone: "Written or said.",
       },
     },
-    { verse: "Exodus 36:13, a solo", job: "Marks you know: zakef gadol, kadma, geresh. One recording." },
+    { verse: "Exodus 36:8, the first verse", job: "Start here if you weren't sure which verse. Listen once, hum, one recording. School after only if you want it." },
   ),
-  "2026-12-01": halfMorning(
+  "2026-12-01": chantOnly(
     {
       material: "Tuesday • Day 55 short clock sheet",
       fromDad:
-        "You have been doing great. The last stretch was a lot of new math, and you kept showing up for it. This morning is half bar mitzvah and half one calm idea. At 12:00 you are done.",
-      deeper: "The extra on the desk is optional, and only after 12:00.",
+        "You asked for a day that is only bar mitzvah, and this is that day. Start wherever you want. A good order is Exodus 36:8 first, then one verse you want Dad to hear. Send him that take. The school lesson is on this page if you change your mind. You don't have to.",
+      deeper: "The clock lesson is optional. The morning is the chanting.",
       introduction: {
-        newToday: "Minutes between two times. An hour is 60, not 100.",
-        buildsOn: "Subtraction, and the 60 in an hour.",
-        whyItMatters: "Buses, candles, and the end of the morning all depend on this.",
+        newToday: "The whole morning is bar mitzvah chanting. School is optional.",
+        buildsOn: "The verses you already know. Exodus 36:8 is the first verse of the aliyah.",
+        whyItMatters: "You asked for a day that is only the chanting, so the recommendation is exactly that.",
       },
       learn: {
         title: "Finish the hour",
@@ -1428,7 +1485,6 @@ export const UPCOMING_PLANS: Record<string, DayPlan> = {
         explainDone: "Written or said.",
       },
     },
-    { verse: "Exodus 36:19, learn the tune", job: "New marks: mahapach, pashta, zakef katan. Review tevir, mercha, tipcha. Hum, then one recording." },
   ),
   "2026-12-02": halfMorning(
     {
