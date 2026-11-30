@@ -1,0 +1,129 @@
+{
+  "date": "2026-12-09",
+  "generator": "content/daily/generate/random_days.py",
+  "seed": 3626862806136941818,
+  "a": {
+    "back": [
+      [
+        500,
+        325
+      ],
+      [
+        2000,
+        1475
+      ],
+      [
+        500,
+        400
+      ]
+    ]
+  },
+  "b": {
+    "back": [
+      [
+        500,
+        150
+      ],
+      [
+        2000,
+        1725
+      ],
+      [
+        2000,
+        500
+      ]
+    ]
+  },
+  "order": {
+    "a-h1": [
+      2,
+      0,
+      3,
+      1
+    ],
+    "a-k1": [
+      3,
+      2,
+      1,
+      0
+    ],
+    "a-k2": [
+      1,
+      2,
+      0,
+      3
+    ],
+    "a-h2": [
+      3,
+      0,
+      2,
+      1
+    ],
+    "b-h1": [
+      1,
+      0,
+      3,
+      2
+    ],
+    "b-k1": [
+      1,
+      2,
+      0,
+      3
+    ],
+    "b-k2": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "b-h2": [
+      2,
+      0,
+      3,
+      1
+    ]
+  },
+  "practice": {
+    "problems": [
+      [
+        "Pay $20.00, costs $18.25. Cents back?",
+        "175"
+      ],
+      [
+        "Pay $5.00, costs $3.25. Cents back?",
+        "175"
+      ],
+      [
+        "Pay $10.00, costs $8.25. Cents back?",
+        "175"
+      ],
+      [
+        "Pay $20.00, costs $4.25. Cents back?",
+        "1575"
+      ],
+      [
+        "Pay $20.00, costs $18.75. Cents back?",
+        "125"
+      ],
+      [
+        "Pay $20.00, costs $3.75. Cents back?",
+        "1625"
+      ],
+      [
+        "Pay $10.00, costs $4.25. Cents back?",
+        "575"
+      ],
+      [
+        "Pay $20.00, costs $1.25. Cents back?",
+        "1875"
+      ]
+    ],
+    "guided": {
+      "1": "subtract the cents",
+      "3": "cents minus cents",
+      "5": "both in cents, then subtract",
+      "7": "subtract"
+    }
+  }
+}

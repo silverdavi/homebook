@@ -45,6 +45,95 @@ interface Copy {
  */
 type Ending = "1:00" | "12:30-tv" | "12:30";
 
+/** Half the morning is the bar mitzvah chant, in the same four blocks as the 20-minute plan, stretched. School is the other half. The day ends at 12:00. */
+function halfMorning(
+  copy: Copy,
+  chant: { verse: string; job: string },
+): DayPlan {
+  return {
+    startTime: "9:30",
+    scheduledEndTime: "12:00",
+    phoneUntil: "12:00",
+    deviceRule:
+      "Phone away. Computer only for thesilvers.app/bar-mitzvah until 10:45, then only for teacher.ninja. The morning ends at 12:00.",
+    endRule:
+      "The morning is 9:30 to 12:00. Half is bar mitzvah chanting, half is school. At 12:00 the day is over.",
+    materials: [copy.material, ...(copy.extraMaterials ?? []), "Pencil"],
+    fromDad: copy.fromDad,
+    finishedEarly: {
+      deeper: copy.deeper,
+      life: [
+        "You finished. That counts.",
+        "Go outside for a few minutes if you want.",
+        "Put today's sheet in the folder.",
+        "Make yourself lunch.",
+      ],
+    },
+    introduction: copy.introduction,
+    blocks: [
+      {
+        kind: "work",
+        time: "9:30–10:45",
+        title: `Bar mitzvah — ${chant.verse}`,
+        steps: [
+          {
+            minutes: 15,
+            task: "Warm-up on thesilvers.app/bar-mitzvah: the words and tunes you already know. Same first block as every bar mitzvah day.",
+            doneWhen: "The warm-up on the site is finished.",
+          },
+          {
+            minutes: 20,
+            task: `New: ${chant.job} Hum the tune on one word before you sing the verse.`,
+            doneWhen: "You can hum today's tune without the recording.",
+          },
+          {
+            minutes: 25,
+            task: "Real text: listen once with the words in front of you, shadow the recording, then record one take. One take is enough.",
+            doneWhen: "One recording is saved.",
+          },
+          {
+            minutes: 15,
+            task: "Sing it once more, a little slower. Write one word that felt easy today.",
+            doneWhen: "One easy word is written down.",
+          },
+        ],
+      },
+      {
+        kind: "break",
+        time: "10:45–10:55",
+        title: "Break. Stretch. No phone.",
+      },
+      {
+        kind: "work",
+        time: "10:55–11:40",
+        title: copy.learn.title,
+        steps: [
+          { minutes: 10, task: copy.learn.read, doneWhen: copy.learn.readDone },
+          {
+            minutes: 10,
+            task: copy.learn.example,
+            doneWhen: copy.learn.exampleDone,
+          },
+          {
+            minutes: 25,
+            task: copy.practice.finish,
+            doneWhen: copy.practice.finishDone,
+          },
+        ],
+      },
+      {
+        kind: "exam",
+        time: "11:40–12:00",
+        title: "Short exam, A or B",
+        expectedMinutes: 12,
+        maxMinutes: 20,
+        instruction:
+          "Put the sheet away. Submit when you finish. Twelve o'clock is the end, not a target to sit until.",
+      },
+    ],
+  };
+}
+
 const TIMES = {
   "1:00": [
     "9:30–10:10",
@@ -1258,5 +1347,415 @@ export const UPCOMING_PLANS: Record<string, DayPlan> = {
       },
     },
     "12:30-tv",
+  ),
+  "2026-11-30": halfMorning(
+    {
+      material: "Monday • Day 54 short angles sheet",
+      fromDad:
+        "You have been doing great. The last stretch was a lot of new math, and you kept showing up for it. This morning is half bar mitzvah and half one calm idea. At 12:00 you are done.",
+      deeper: "The extra on the desk is optional, and only after 12:00.",
+      introduction: {
+        newToday: "A calm pair of angles: 90° and 180°.",
+        buildsOn: "Day 52: angles in a triangle already add to 180.",
+        whyItMatters: "Corners and straight edges are the two totals you need.",
+      },
+      learn: {
+        title: "Two totals",
+        read: "Read the short lesson. One example of each total.",
+        readDone: "You can say 90 and 180 without looking.",
+        example: "Copy the 35° corner and the 110° line.",
+        exampleDone: "Both subtractions are written.",
+        practice: "The sheet is the practice.",
+        practiceDone: "The guided problems show a first step.",
+      },
+      practice: {
+        title: "The sheet",
+        finish: "Finish the sheet: right angles, then straight lines.",
+        finishDone: "All 8 answers are written.",
+        check: "Check with the answer side.",
+        checkDone: "Every answer is marked or circled.",
+        correct: "Redo a miss once. Then leave it.",
+        correctDone: "Each miss has one retry.",
+      },
+      apply: {
+        title: "World, inside the lesson",
+        review: "The World section is short and is on the exam.",
+        reviewDone: "You can say the World idea in one sentence.",
+        task: "No separate World sheet today.",
+        taskDone: "The lesson is enough.",
+        explain: "One sentence is enough if you want to write one.",
+        explainDone: "Written or said.",
+      },
+    },
+    { verse: "Exodus 36:13, a solo", job: "Marks you know: zakef gadol, kadma, geresh. One recording." },
+  ),
+  "2026-12-01": halfMorning(
+    {
+      material: "Tuesday • Day 55 short clock sheet",
+      fromDad:
+        "You have been doing great. The last stretch was a lot of new math, and you kept showing up for it. This morning is half bar mitzvah and half one calm idea. At 12:00 you are done.",
+      deeper: "The extra on the desk is optional, and only after 12:00.",
+      introduction: {
+        newToday: "Minutes between two times. An hour is 60, not 100.",
+        buildsOn: "Subtraction, and the 60 in an hour.",
+        whyItMatters: "Buses, candles, and the end of the morning all depend on this.",
+      },
+      learn: {
+        title: "Finish the hour",
+        read: "Read the lesson and the three examples.",
+        readDone: "You can say why 2:15 to 3:00 is 45 minutes.",
+        example: "Copy the three examples, with the minutes written out.",
+        exampleDone: "3 examples are written.",
+        practice: "The sheet is the practice.",
+        practiceDone: "The guided problems show a first step.",
+      },
+      practice: {
+        title: "The sheet",
+        finish: "Finish the sheet. Count, don't guess.",
+        finishDone: "All 8 answers are written.",
+        check: "Check with the answer side.",
+        checkDone: "Every answer is marked or circled.",
+        correct: "Redo a miss once. Then leave it.",
+        correctDone: "Each miss has one retry.",
+      },
+      apply: {
+        title: "World, inside the lesson",
+        review: "The World section is short and is on the exam.",
+        reviewDone: "You can say the World idea in one sentence.",
+        task: "No separate World sheet today.",
+        taskDone: "The lesson is enough.",
+        explain: "One sentence is enough if you want to write one.",
+        explainDone: "Written or said.",
+      },
+    },
+    { verse: "Exodus 36:19, learn the tune", job: "New marks: mahapach, pashta, zakef katan. Review tevir, mercha, tipcha. Hum, then one recording." },
+  ),
+  "2026-12-02": halfMorning(
+    {
+      material: "Wednesday • Day 56 short perimeter sheet",
+      fromDad:
+        "You have been doing great. The last stretch was a lot of new math, and you kept showing up for it. This morning is half bar mitzvah and half one calm idea. At 12:00 you are done.",
+      deeper: "The extra on the desk is optional, and only after 12:00.",
+      introduction: {
+        newToday: "Perimeter: the distance around the outside.",
+        buildsOn: "Day 34's area is the inside. Today is only the outside.",
+        whyItMatters: "Fences, frames, and borders are perimeters.",
+      },
+      learn: {
+        title: "Around, not inside",
+        read: "Read the lesson. Notice when not to multiply for area.",
+        readDone: "You can say the rectangle rule and the triangle rule.",
+        example: "Copy the 5 by 3 rectangle and the 3-4-5 triangle.",
+        exampleDone: "Both perimeters are written.",
+        practice: "The sheet is the practice.",
+        practiceDone: "The guided problems show a first step.",
+      },
+      practice: {
+        title: "The sheet",
+        finish: "Finish the sheet. If you multiplied, check that you meant to.",
+        finishDone: "All 8 answers are written.",
+        check: "Check with the answer side.",
+        checkDone: "Every answer is marked or circled.",
+        correct: "Redo a miss once. Then leave it.",
+        correctDone: "Each miss has one retry.",
+      },
+      apply: {
+        title: "World, inside the lesson",
+        review: "The World section is short and is on the exam.",
+        reviewDone: "You can say the World idea in one sentence.",
+        task: "No separate World sheet today.",
+        taskDone: "The lesson is enough.",
+        explain: "One sentence is enough if you want to write one.",
+        explainDone: "Written or said.",
+      },
+    },
+    { verse: "Exodus 36:19, solo", job: "The tunes from yesterday. One recording you are willing to keep." },
+  ),
+  "2026-12-03": halfMorning(
+    {
+      material: "Thursday • Day 57 short place-value sheet",
+      fromDad:
+        "You have been doing great. The last stretch was a lot of new math, and you kept showing up for it. This morning is half bar mitzvah and half one calm idea. At 12:00 you are done.",
+      deeper: "The extra on the desk is optional, and only after 12:00.",
+      introduction: {
+        newToday: "×10, ×100, and ÷10 by moving zeros.",
+        buildsOn: "Place value: each place is worth ten times the one on its right.",
+        whyItMatters: "Money, metric units, and big round numbers all use this.",
+      },
+      learn: {
+        title: "Zeros only",
+        read: "Read the lesson. Three moves, no long multiplication.",
+        readDone: "You can say how many zeros for ×10 and for ×100.",
+        example: "Copy 34 × 10, 34 × 100, and 340 ÷ 10.",
+        exampleDone: "3 answers are written.",
+        practice: "The sheet is the practice.",
+        practiceDone: "The guided problems show a first step.",
+      },
+      practice: {
+        title: "The sheet",
+        finish: "Finish the sheet.",
+        finishDone: "All 8 answers are written.",
+        check: "Check with the answer side.",
+        checkDone: "Every answer is marked or circled.",
+        correct: "Redo a miss once. Then leave it.",
+        correctDone: "Each miss has one retry.",
+      },
+      apply: {
+        title: "World, inside the lesson",
+        review: "The World section is short and is on the exam.",
+        reviewDone: "You can say the World idea in one sentence.",
+        task: "No separate World sheet today.",
+        taskDone: "The lesson is enough.",
+        explain: "One sentence is enough if you want to write one.",
+        explainDone: "Written or said.",
+      },
+    },
+    { verse: "Exodus 36:14, tunes you know", job: "Two pashta marks are sung once. The second mark shows the stress. One recording." },
+  ),
+  "2026-12-04": halfMorning(
+    {
+      material: "Friday • Day 58 short review sheet",
+      fromDad:
+        "You have been doing great. The last stretch was a lot of new math, and you kept showing up for it. This morning is half bar mitzvah and half one calm idea. At 12:00 you are done.",
+      deeper: "The extra on the desk is optional, and only after 12:00.",
+      introduction: {
+        newToday: "A short lap of this week: 90, 180, minutes, perimeter.",
+        buildsOn: "Monday through Thursday. Nothing new today.",
+        whyItMatters: "A familiar page is how you notice that you learned it.",
+      },
+      learn: {
+        title: "Nothing new",
+        read: "Read the table in the lesson once.",
+        readDone: "You can say all four moves.",
+        example: "Write one example of your own for any two of them.",
+        exampleDone: "2 examples are written.",
+        practice: "The sheet is the practice.",
+        practiceDone: "The guided problems show a first step.",
+      },
+      practice: {
+        title: "The sheet",
+        finish: "Finish the review sheet.",
+        finishDone: "All 8 answers are written.",
+        check: "Check with the answer side.",
+        checkDone: "Every answer is marked or circled.",
+        correct: "Redo a miss once. Then leave it.",
+        correctDone: "Each miss has one retry.",
+      },
+      apply: {
+        title: "World, inside the lesson",
+        review: "The World section is short and is on the exam.",
+        reviewDone: "You can say the World idea in one sentence.",
+        task: "No separate World sheet today.",
+        taskDone: "The lesson is enough.",
+        explain: "One sentence is enough if you want to write one.",
+        explainDone: "Written or said.",
+      },
+    },
+    { verse: "Exodus 36:9, new tunes", job: "geresh, munach, revia. One recording, then stop. Candles are this evening." },
+  ),
+  "2026-12-07": halfMorning(
+    {
+      material: "Monday • Day 59 short fractions sheet",
+      fromDad:
+        "You have been doing great. The last stretch was a lot of new math, and you kept showing up for it. This morning is half bar mitzvah and half one calm idea. At 12:00 you are done.",
+      deeper: "The extra on the desk is optional, and only after 12:00.",
+      introduction: {
+        newToday: "Add fractions only when the bottoms match.",
+        buildsOn: "You know a fraction is a count of pieces.",
+        whyItMatters: "Recipes and rulers both add pieces of the same size.",
+      },
+      learn: {
+        title: "Add the tops",
+        read: "Read the lesson. Do not add the bottoms.",
+        readDone: "You can say why 2/8 + 3/8 is 5/8.",
+        example: "Copy both examples.",
+        exampleDone: "2 additions are written.",
+        practice: "The sheet is the practice.",
+        practiceDone: "The guided problems show a first step.",
+      },
+      practice: {
+        title: "The sheet",
+        finish: "Finish the sheet.",
+        finishDone: "All 8 answers are written.",
+        check: "Check with the answer side.",
+        checkDone: "Every answer is marked or circled.",
+        correct: "Redo a miss once. Then leave it.",
+        correctDone: "Each miss has one retry.",
+      },
+      apply: {
+        title: "World, inside the lesson",
+        review: "The World section is short and is on the exam.",
+        reviewDone: "You can say the World idea in one sentence.",
+        task: "No separate World sheet today.",
+        taskDone: "The lesson is enough.",
+        explain: "One sentence is enough if you want to write one.",
+        explainDone: "Written or said.",
+      },
+    },
+    { verse: "Exodus 36:15, twin of 36:9", job: "Same opening tune, a different middle. No new mark. One solo." },
+  ),
+  "2026-12-08": halfMorning(
+    {
+      material: "Tuesday • Day 60 short shares sheet",
+      fromDad:
+        "You have been doing great. The last stretch was a lot of new math, and you kept showing up for it. This morning is half bar mitzvah and half one calm idea. At 12:00 you are done.",
+      deeper: "The extra on the desk is optional, and only after 12:00.",
+      introduction: {
+        newToday: "A fraction of a number: divide, then multiply.",
+        buildsOn: "Yesterday's pieces. Today the whole thing is a number of them.",
+        whyItMatters: "Sales, recipes, and sharing a cost all sound like this.",
+      },
+      learn: {
+        title: "Divide first",
+        read: "Read the lesson and the three examples.",
+        readDone: "You can say why you divide before you multiply.",
+        example: "Copy 1/2 of 18 and 3/4 of 20.",
+        exampleDone: "Both answers are written.",
+        practice: "The sheet is the practice.",
+        practiceDone: "The guided problems show a first step.",
+      },
+      practice: {
+        title: "The sheet",
+        finish: "Finish the sheet.",
+        finishDone: "All 8 answers are written.",
+        check: "Check with the answer side.",
+        checkDone: "Every answer is marked or circled.",
+        correct: "Redo a miss once. Then leave it.",
+        correctDone: "Each miss has one retry.",
+      },
+      apply: {
+        title: "World, inside the lesson",
+        review: "The World section is short and is on the exam.",
+        reviewDone: "You can say the World idea in one sentence.",
+        task: "No separate World sheet today.",
+        taskDone: "The lesson is enough.",
+        explain: "One sentence is enough if you want to write one.",
+        explainDone: "Written or said.",
+      },
+    },
+    { verse: "Exodus 36:11, new tunes", job: "geresh, munach, revia, and two zakef katan in a row. Hum, then one recording." },
+  ),
+  "2026-12-09": halfMorning(
+    {
+      material: "Wednesday • Day 61 short change sheet",
+      fromDad:
+        "You have been doing great. The last stretch was a lot of new math, and you kept showing up for it. This morning is half bar mitzvah and half one calm idea. At 12:00 you are done.",
+      deeper: "The extra on the desk is optional, and only after 12:00.",
+      introduction: {
+        newToday: "Making change, worked in cents.",
+        buildsOn: "Subtraction, and 100 cents in a dollar.",
+        whyItMatters: "Every time you pay with a bill, this is the question.",
+      },
+      learn: {
+        title: "One unit",
+        read: "Read the lesson. Turn both amounts into cents first.",
+        readDone: "You can say why $10.00 is 1,000 cents.",
+        example: "Copy the $10.00 minus $7.25 example.",
+        exampleDone: "The subtraction is written in cents.",
+        practice: "The sheet is the practice.",
+        practiceDone: "The guided problems show a first step.",
+      },
+      practice: {
+        title: "The sheet",
+        finish: "Finish the sheet.",
+        finishDone: "All 8 answers are written.",
+        check: "Check with the answer side.",
+        checkDone: "Every answer is marked or circled.",
+        correct: "Redo a miss once. Then leave it.",
+        correctDone: "Each miss has one retry.",
+      },
+      apply: {
+        title: "World, inside the lesson",
+        review: "The World section is short and is on the exam.",
+        reviewDone: "You can say the World idea in one sentence.",
+        task: "No separate World sheet today.",
+        taskDone: "The lesson is enough.",
+        explain: "One sentence is enough if you want to write one.",
+        explainDone: "Written or said.",
+      },
+    },
+    { verse: "Exodus 36:11, solo", job: "Yesterday's verse, one recording." },
+  ),
+  "2026-12-10": halfMorning(
+    {
+      material: "Thursday • Day 62 short temperature sheet",
+      fromDad:
+        "You have been doing great. The last stretch was a lot of new math, and you kept showing up for it. This morning is half bar mitzvah and half one calm idea. At 12:00 you are done.",
+      deeper: "The extra on the desk is optional, and only after 12:00.",
+      introduction: {
+        newToday: "Temperature up and down, through zero.",
+        buildsOn: "Day 37's number line. A fall is a negative move.",
+        whyItMatters: "Winter temperatures and any change that crosses zero.",
+      },
+      learn: {
+        title: "Write the sign",
+        read: "Read the lesson and both examples.",
+        readDone: "You can show 3 falling by 5 on a number line.",
+        example: "Copy both examples.",
+        exampleDone: "Both additions are written.",
+        practice: "The sheet is the practice.",
+        practiceDone: "The guided problems show a first step.",
+      },
+      practice: {
+        title: "The sheet",
+        finish: "Finish the sheet. A fall gets a minus.",
+        finishDone: "All 8 answers are written.",
+        check: "Check with the answer side.",
+        checkDone: "Every answer is marked or circled.",
+        correct: "Redo a miss once. Then leave it.",
+        correctDone: "Each miss has one retry.",
+      },
+      apply: {
+        title: "World, inside the lesson",
+        review: "The World section is short and is on the exam.",
+        reviewDone: "You can say the World idea in one sentence.",
+        task: "No separate World sheet today.",
+        taskDone: "The lesson is enough.",
+        explain: "One sentence is enough if you want to write one.",
+        explainDone: "Written or said.",
+      },
+    },
+    { verse: "Exodus 36:17, twin plus yetiv", job: "Twin of 36:11, plus the rare mark yetiv. One solo." },
+  ),
+  "2026-12-11": halfMorning(
+    {
+      material: "Friday • Day 63 short two-week-review sheet",
+      fromDad:
+        "You have been doing great. The last stretch was a lot of new math, and you kept showing up for it. This morning is half bar mitzvah and half one calm idea. At 12:00 you are done.",
+      deeper: "The extra on the desk is optional, and only after 12:00.",
+      introduction: {
+        newToday: "A calm lap of both short weeks.",
+        buildsOn: "Everything since November 30. Nothing new.",
+        whyItMatters: "You get to see the two weeks as one stretch you finished.",
+      },
+      learn: {
+        title: "Look back",
+        read: "Read the two tables in the lesson.",
+        readDone: "You can say one move from each week.",
+        example: "Write one example from each week.",
+        exampleDone: "2 examples are written.",
+        practice: "The sheet is the practice.",
+        practiceDone: "The guided problems show a first step.",
+      },
+      practice: {
+        title: "The sheet",
+        finish: "Finish the review sheet.",
+        finishDone: "All 8 answers are written.",
+        check: "Check with the answer side.",
+        checkDone: "Every answer is marked or circled.",
+        correct: "Redo a miss once. Then leave it.",
+        correctDone: "Each miss has one retry.",
+      },
+      apply: {
+        title: "World, inside the lesson",
+        review: "The World section is short and is on the exam.",
+        reviewDone: "You can say the World idea in one sentence.",
+        task: "No separate World sheet today.",
+        taskDone: "The lesson is enough.",
+        explain: "One sentence is enough if you want to write one.",
+        explainDone: "Written or said.",
+      },
+    },
+    { verse: "Exodus 36:12, a rare pair", job: "zinor, munach, segol. One recording. Last morning of the week." },
   ),
 };

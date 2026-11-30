@@ -21,10 +21,13 @@ describe("canonical daily plans", () => {
       expect(plan).not.toBeNull();
       for (const block of plan?.blocks ?? []) {
         if (block.kind !== "work") continue;
-        expect(
-          block.steps.reduce((sum, step) => sum + step.minutes, 0),
-          `${day.date} ${block.time}`,
-        ).toBe(40);
+        const minutes = block.steps.reduce((sum, step) => sum + step.minutes, 0);
+        const [start, end] = block.time.split("–").map((part) => {
+          const [h, m] = part.split(":").map(Number);
+          return h * 60 + m;
+        });
+        const span = plan?.scheduledEndTime === "12:00" ? end - start : 40;
+        expect(minutes, `${day.date} ${block.time}`).toBe(span);
         for (const step of block.steps) {
           expect(step.minutes).toBeGreaterThan(0);
           expect(step.task.length).toBeGreaterThan(10);

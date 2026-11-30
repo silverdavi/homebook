@@ -1,0 +1,121 @@
+{
+  "date": "2026-11-30",
+  "generator": "content/daily/generate/random_days.py",
+  "seed": 13020878638926606103,
+  "a": {
+    "comp": [
+      40,
+      55,
+      26
+    ],
+    "supp": [
+      93,
+      50,
+      49
+    ]
+  },
+  "b": {
+    "comp": [
+      55,
+      20,
+      63
+    ],
+    "supp": [
+      144,
+      76,
+      142
+    ]
+  },
+  "order": {
+    "a-g1": [
+      3,
+      1,
+      2,
+      0
+    ],
+    "a-h1": [
+      2,
+      0,
+      3,
+      1
+    ],
+    "a-k1": [
+      3,
+      0,
+      1,
+      2
+    ],
+    "a-k2": [
+      2,
+      1,
+      0,
+      3
+    ],
+    "b-g1": [
+      1,
+      2,
+      0,
+      3
+    ],
+    "b-h1": [
+      3,
+      1,
+      0,
+      2
+    ],
+    "b-k1": [
+      3,
+      1,
+      2,
+      0
+    ],
+    "b-k2": [
+      3,
+      1,
+      0,
+      2
+    ]
+  },
+  "practice": {
+    "problems": [
+      [
+        "Right-angle pair, one angle 52°. The other?",
+        "38°"
+      ],
+      [
+        "Right-angle pair, one angle 62°. The other?",
+        "28°"
+      ],
+      [
+        "Right-angle pair, one angle 54°. The other?",
+        "36°"
+      ],
+      [
+        "Right-angle pair, one angle 26°. The other?",
+        "64°"
+      ],
+      [
+        "Straight line, one angle 52°. The other?",
+        "128°"
+      ],
+      [
+        "Straight line, one angle 104°. The other?",
+        "76°"
+      ],
+      [
+        "Straight line, one angle 119°. The other?",
+        "61°"
+      ],
+      [
+        "Straight line, one angle 123°. The other?",
+        "57°"
+      ]
+    ],
+    "guided": {
+      "1": "90 − 52 = __",
+      "3": "90 − 54 = __",
+      "5": "180 − 52 = __",
+      "7": "180 − 119 = __"
+    }
+  }
+}

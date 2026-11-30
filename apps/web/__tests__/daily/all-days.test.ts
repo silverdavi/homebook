@@ -15,6 +15,8 @@ import {
   WEEK12,
   WEEK13,
   WEEK14,
+  WEEK15,
+  WEEK16,
 } from "@/lib/daily/week";
 import { gradeOne } from "@/lib/daily/grading";
 import type { Question, RawAnswer } from "@/lib/daily/types";
@@ -61,7 +63,11 @@ describe("WEEK structure", () => {
     expect(WEEK12).toHaveLength(3);
     expect(WEEK13.length).toBeGreaterThanOrEqual(1);
     expect(WEEK14.length).toBeGreaterThanOrEqual(1);
-    expect(WEEK).toHaveLength(43 + WEEK13.length + WEEK14.length);
+    expect(WEEK15).toHaveLength(5);
+    expect(WEEK16).toHaveLength(5);
+    expect(WEEK).toHaveLength(
+      43 + WEEK13.length + WEEK14.length + WEEK15.length + WEEK16.length,
+    );
   });
 
   it("days are in chronological order with unique dates", () => {
@@ -227,9 +233,10 @@ describe("All 8 days × 2 versions × all questions are valid + gradeable", () =
   for (const day of WEEK) {
     describe(`${day.date} — ${day.title}`, () => {
       it("has at least 18 questions per version", () => {
-        // 18-question minimum. Week 1 = 18, week 2 = 22, week 3 = 20.
-        expect(day.versionA.length).toBeGreaterThanOrEqual(18);
-        expect(day.versionB.length).toBeGreaterThanOrEqual(18);
+        // Half-mornings from Nov 30 are a short exam on purpose: one idea, about 20 minutes.
+        const minimum = day.date >= "2026-11-30" ? 7 : 18;
+        expect(day.versionA.length).toBeGreaterThanOrEqual(minimum);
+        expect(day.versionB.length).toBeGreaterThanOrEqual(minimum);
       });
 
       it("question IDs are unique within each version", () => {

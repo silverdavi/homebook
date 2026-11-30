@@ -638,6 +638,182 @@ def pyth_practice(rng):
     return problems, guided
 
 
+
+# ---------- short half-morning days, Nov 30 to Dec 11 ----------
+def comp_set(rng):
+    return {"comp": rng.sample(range(15, 76), 3), "supp": rng.sample(range(25, 156), 3)}
+
+def comp_practice(rng):
+    v = comp_set(rng)
+    extra_c = rng.sample([n for n in range(15, 76) if n not in v["comp"]], 1)
+    extra_s = rng.sample([n for n in range(25, 156) if n not in v["supp"]], 1)
+    angles = v["comp"] + extra_c + v["supp"] + extra_s
+    problems = [(f"{'Right-angle pair' if i < 4 else 'Straight line'}, one angle {a}°. The other?", f"{(90 if i < 4 else 180) - a}°") for i, a in enumerate(angles)]
+    guided = {1: f"90 − {angles[0]} = __", 3: f"90 − {angles[2]} = __", 5: f"180 − {angles[4]} = __", 7: f"180 − {angles[6]} = __"}
+    return problems, guided
+
+def clock_set(rng):
+    out = []
+    while len(out) < 3:
+        h1, m1 = rng.randrange(8, 15), rng.choice([0, 10, 15, 20, 30, 40, 45])
+        add = rng.randrange(15, 100)
+        total = h1 * 60 + m1 + add
+        if total >= 16 * 60:
+            continue
+        out.append([h1, m1, total // 60, total % 60])
+    return {"spans": out}
+
+def _mins(h1, m1, h2, m2):
+    return (h2 * 60 + m2) - (h1 * 60 + m1)
+
+def clock_practice(rng):
+    v = clock_set(rng)
+    more = []
+    while len(more) < 5:
+        h1, m1 = rng.randrange(8, 15), rng.choice([0, 15, 30, 45])
+        add = rng.choice([15, 20, 30, 45, 60, 75, 90])
+        total = h1 * 60 + m1 + add
+        if total < 18 * 60:
+            more.append([h1, m1, total // 60, total % 60])
+    rows = v["spans"] + more
+    def fmt(h, m):
+        return f"{h}:{m:02d}"
+    problems = [(f"From {fmt(a,b)} to {fmt(c,d)}. How many minutes?", f"{_mins(a,b,c,d)} min") for a,b,c,d in rows]
+    a,b,c,d = rows[0]
+    guided = {1: f"count from {a}:{b:02d} to {c}:{d:02d}", 3: "hours first, then the leftover minutes", 5: "an hour is 60 minutes", 7: "write the subtraction"}
+    return problems, guided
+
+def perim_set(rng):
+    return {
+        "rect": [[rng.randrange(3, 16), rng.randrange(3, 16)] for _ in range(3)],
+        "tri": [[rng.randrange(3, 13), rng.randrange(3, 13), rng.randrange(3, 13)] for _ in range(3)],
+    }
+
+def perim_practice(rng):
+    v = perim_set(rng)
+    rects = v["rect"] + [[rng.randrange(3, 16), rng.randrange(3, 16)]]
+    tris = v["tri"] + [[rng.randrange(3, 13) for _ in range(3)]]
+    problems = (
+        [(f"Rectangle {a} by {b}. Perimeter?", f"{2*(a+b)} cm") for a,b in rects]
+        + [(f"Triangle sides {a}, {b}, {c}. Perimeter?", f"{a+b+c} cm") for a,b,c in tris]
+    )
+    a,b = rects[0]
+    guided = {1: f"2 × ({a} + {b}) = __", 3: "add the two sides, then double", 5: "add the three sides", 7: "all the way around, no height"}
+    return problems, guided
+
+def shift_set(rng):
+    return {
+        "mul10": rng.sample(range(3, 40), 2),
+        "mul100": rng.sample(range(3, 30), 2),
+        "div10": [n * 10 for n in rng.sample(range(3, 40), 2)],
+    }
+
+def shift_practice(rng):
+    v = shift_set(rng)
+    rows = (
+        [("×10", n, n * 10) for n in v["mul10"] + rng.sample(range(3, 40), 1)]
+        + [("×100", n, n * 100) for n in v["mul100"] + rng.sample(range(3, 20), 1)]
+        + [("÷10", n, n // 10) for n in v["div10"]]
+    )
+    problems = [(f"{n} {op}", str(ans)) for op, n, ans in rows]
+    guided = {1: "one zero", 3: "two zeros", 5: "take off one zero", 7: "take off one zero"}
+    return problems, guided
+
+def eighths_set(rng):
+    rows = []
+    while len(rows) < 3:
+        den = rng.choice([4, 5, 6, 8, 10])
+        a, b = rng.randrange(1, den), rng.randrange(1, den)
+        rows.append([a, b, den])
+    return {"add": rows}
+
+def eighths_practice(rng):
+    v = eighths_set(rng)
+    more = []
+    while len(more) < 5:
+        den = rng.choice([4, 5, 6, 8, 10])
+        more.append([rng.randrange(1, den), rng.randrange(1, den), den])
+    rows = v["add"] + more
+    names = {4: "fourths", 5: "fifths", 6: "sixths", 8: "eighths", 10: "tenths"}
+    problems = [(f"{a}/{den} + {b}/{den}. How many {names[den]}?", str(a + b)) for a, b, den in rows]
+    a,b,den = rows[0]
+    guided = {1: f"{a} + {b} = __, denominator stays {den}", 3: "add the tops only", 5: "the bottom stays", 7: "add the tops only"}
+    return problems, guided
+
+def part_set(rng):
+    rows = []
+    while len(rows) < 3:
+        den = rng.choice([2, 4, 5])
+        num = rng.randrange(1, den + 1)
+        whole = den * rng.randrange(2, 9)
+        rows.append([num, den, whole])
+    return {"of": rows}
+
+def part_practice(rng):
+    v = part_set(rng)
+    more = []
+    while len(more) < 5:
+        den = rng.choice([2, 4, 5])
+        more.append([rng.randrange(1, den + 1), den, den * rng.randrange(2, 9)])
+    rows = v["of"] + more
+    problems = [(f"{num}/{den} of {whole}?", str(whole // den * num)) for num, den, whole in rows]
+    n,d,w = rows[0]
+    guided = {1: f"{w} ÷ {d} = __; then × {n}", 3: "divide by the bottom first", 5: "then multiply by the top", 7: "divide first"}
+    return problems, guided
+
+def cents_set(rng):
+    rows = []
+    while len(rows) < 3:
+        paid = rng.choice([500, 1000, 2000])
+        price = rng.randrange(150, paid - 50, 25)
+        rows.append([paid, price])
+    return {"back": rows}
+
+def cents_practice(rng):
+    v = cents_set(rng)
+    more = []
+    while len(more) < 5:
+        paid = rng.choice([500, 1000, 2000])
+        more.append([paid, rng.randrange(125, paid - 25, 25)])
+    rows = v["back"] + more
+    def money(c):
+        return f"${c // 100}.{c % 100:02d}"
+    problems = [(f"Pay {money(paid)}, costs {money(price)}. Cents back?", str(paid - price)) for paid, price in rows]
+    guided = {1: "subtract the cents", 3: "cents minus cents", 5: "both in cents, then subtract", 7: "subtract"}
+    return problems, guided
+
+def temp_set(rng):
+    return {"chg": [[rng.randrange(-8, 9), rng.choice([-6, -5, -4, -3, 3, 4, 5, 6, 7])] for _ in range(3)]}
+
+def temp_practice(rng):
+    v = temp_set(rng)
+    more = [[rng.randrange(-10, 11), rng.choice([-7, -4, -3, 3, 4, 6, 8])] for _ in range(5)]
+    rows = v["chg"] + more
+    problems = [(f"The temperature is {a}°. It changes by {b}°. Now?", f"{a+b}°") for a, b in rows]
+    a,b = rows[0]
+    guided = {1: f"{a} + ({b}) = __", 3: "a rise is +, a fall is −", 5: "go through 0 if you need to", 7: "number line"}
+    return problems, guided
+
+def review_a_set(rng):
+    return {"comp": comp_set(rng)["comp"][:2], "spans": clock_set(rng)["spans"][:2], "rect": perim_set(rng)["rect"][:2]}
+
+def review_a_practice(rng):
+    c = comp_practice(rng)[0][:3]
+    k = clock_practice(rng)[0][:3]
+    p = perim_practice(rng)[0][:2]
+    problems = c + k + p
+    guided = {1: "90 or 180, then subtract", 3: "count the minutes", 5: "from the first clock time", 7: "around the outside"}
+    return problems, guided
+
+def review_b_set(rng):
+    return {"add": eighths_set(rng)["add"][:2], "of": part_set(rng)["of"][:2], "chg": temp_set(rng)["chg"][:2]}
+
+def review_b_practice(rng):
+    problems = eighths_practice(rng)[0][:3] + part_practice(rng)[0][:3] + temp_practice(rng)[0][:2]
+    guided = {1: "add the tops", 3: "bottom stays", 5: "divide then multiply", 7: "through zero if needed"}
+    return problems, guided
+
+
 KINDS = {
     "2026-10-29": (scale_set, scale_practice),
     "2026-10-30": (average_set, average_practice),
@@ -655,6 +831,16 @@ KINDS = {
     "2026-11-20": (negative_set, negative_practice),
     "2026-11-23": (angle_set, angle_practice),
     "2026-11-24": (pyth_set, pyth_practice),
+    "2026-11-30": (comp_set, comp_practice),
+    "2026-12-01": (clock_set, clock_practice),
+    "2026-12-02": (perim_set, perim_practice),
+    "2026-12-03": (shift_set, shift_practice),
+    "2026-12-04": (review_a_set, review_a_practice),
+    "2026-12-07": (eighths_set, eighths_practice),
+    "2026-12-08": (part_set, part_practice),
+    "2026-12-09": (cents_set, cents_practice),
+    "2026-12-10": (temp_set, temp_practice),
+    "2026-12-11": (review_b_set, review_b_practice),
 }
 
 
