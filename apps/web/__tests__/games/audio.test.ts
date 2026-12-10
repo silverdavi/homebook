@@ -23,6 +23,7 @@ beforeEach(() => {
     this.state = "running";
     this.resume = vi.fn();
     this.currentTime = 0;
+    this.sampleRate = 44100;
     this.destination = {};
     this.createOscillator = vi.fn().mockReturnValue({
       type: "sine",
@@ -35,22 +36,34 @@ beforeEach(() => {
       gain: { setValueAtTime: vi.fn(), linearRampToValueAtTime: vi.fn() },
       connect: vi.fn(),
     });
+    // Noise bursts (playNoise) need a buffer, a buffer source and a filter
+    this.createBuffer = vi.fn((_channels: number, length: number) => {
+      const data = new Float32Array(length);
+      return { getChannelData: () => data };
+    });
+    this.createBufferSource = vi.fn().mockReturnValue({
+      buffer: null,
+      connect: vi.fn(),
+      start: vi.fn(),
+      stop: vi.fn(),
+    });
+    this.createBiquadFilter = vi.fn().mockReturnValue({
+      type: "lowpass",
+      frequency: { setValueAtTime: vi.fn() },
+      connect: vi.fn(),
+    });
   });
 });
 
-describe("isMusicEnabled", () => {
-  it("returns true by default", () => {
-    expect(isMusicEnabled()).toBe(true);
-  });
-
-  it("returns false when explicitly disabled", () => {
-    store["games_music_enabled"] = "false";
+// Background music was removed in 1007a2a; the music API is kept as no-op stubs.
+describe("isMusicEnabled (deprecated stub)", () => {
+  it("returns false by default", () => {
     expect(isMusicEnabled()).toBe(false);
   });
 
-  it("returns true when explicitly enabled", () => {
+  it("returns false even if an old preference says enabled", () => {
     store["games_music_enabled"] = "true";
-    expect(isMusicEnabled()).toBe(true);
+    expect(isMusicEnabled()).toBe(false);
   });
 });
 
@@ -65,15 +78,12 @@ describe("isSfxEnabled", () => {
   });
 });
 
-describe("setMusicEnabled", () => {
-  it("persists enabled state", () => {
-    setMusicEnabled(true);
-    expect(store["games_music_enabled"]).toBe("true");
-  });
-
-  it("persists disabled state", () => {
-    setMusicEnabled(false);
-    expect(store["games_music_enabled"]).toBe("false");
+describe("setMusicEnabled (deprecated stub)", () => {
+  it("does not throw and does not persist anything", () => {
+    expect(() => setMusicEnabled(true)).not.toThrow();
+    expect(() => setMusicEnabled(false)).not.toThrow();
+    expect(store["games_music_enabled"]).toBeUndefined();
+    expect(isMusicEnabled()).toBe(false);
   });
 });
 
