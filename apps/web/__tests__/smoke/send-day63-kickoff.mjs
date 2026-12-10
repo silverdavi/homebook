@@ -2,7 +2,7 @@
 import { runKickoff } from "./kickoff-helper.mjs";
 
 await runKickoff({
-  date: "2026-12-11",
+  date: "2026-12-14",
   subject: "Day 63 — two calm weeks, done.",
   topic: "Half the morning is Exodus 36:12: zinor, munach, segol, one recording. School is a lap of both short weeks. You have been doing great.",
   material: "Today's short sheet, from the printer. The bar mitzvah page is thesilvers.app/bar-mitzvah",

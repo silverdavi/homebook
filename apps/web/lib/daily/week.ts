@@ -62,7 +62,7 @@ import { day20261207 } from "./content/day-2026-12-07";
 import { day20261208 } from "./content/day-2026-12-08";
 import { day20261209 } from "./content/day-2026-12-09";
 import { day20261210 } from "./content/day-2026-12-10";
-import { day20261211 } from "./content/day-2026-12-11";
+import { day20261214 } from "./content/day-2026-12-14";
 
 export const WEEK1: Day[] = [
   day20260512,
@@ -140,7 +140,7 @@ export const WEEK16: Day[] = [
   day20261208,
   day20261209,
   day20261210,
-  day20261211,
+  day20261214,
 ];
 
 export interface WeekSpec {
@@ -366,7 +366,7 @@ export const WEEKS: WeekSpec[] = [
   },
   {
     id: 16,
-    label: "Week 16 — Dec 7–11",
+    label: "Week 16 — Dec 7–14",
     introFile: "WEEK-2026-12-07.md",
     days: WEEK16,
     startDayNumber:
@@ -427,7 +427,7 @@ export function getQuestions(
   return version === "a" ? day.versionA : day.versionB;
 }
 
-/** Return today's date in 'YYYY-MM-DD' (server-local clock). */
+/** Today's date in 'YYYY-MM-DD' in New York, where Adam is (the server clock is UTC). */
 export function todayIso(): string {
-  return new Date().toISOString().slice(0, 10);
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date());
 }

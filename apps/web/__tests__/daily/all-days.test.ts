@@ -19,6 +19,12 @@ import {
   WEEK16,
 } from "@/lib/daily/week";
 import { gradeOne } from "@/lib/daily/grading";
+import {
+  CHOICE_RULES_FROM,
+  lintVersion,
+  type ChoiceItem,
+} from "@/lib/daily/content/banks/choice-lint";
+import { isFridayOff, fridayIdea } from "@/lib/daily/fridays";
 import type { Question, RawAnswer } from "@/lib/daily/types";
 
 function correctRaw(q: Question): RawAnswer {
@@ -297,4 +303,30 @@ describe("code-generated days", () => {
       }
     });
   }
+});
+
+describe("answer choices are real answers (rules in OPS.md)", () => {
+  for (const day of WEEK.filter((d) => d.date >= CHOICE_RULES_FROM)) {
+    it(`${day.date}: no filler, and the right answer has no giveaway shape`, () => {
+      for (const version of [day.versionA, day.versionB]) {
+        const choices = version.filter((q) => "options" in q) as unknown as ChoiceItem[];
+        expect(lintVersion(choices)).toEqual([]);
+      }
+    });
+  }
+});
+
+describe("Fridays are days off", () => {
+  it("no school day is posted on a Friday from 2026-12-11", () => {
+    const fridays = WEEK.map((d) => d.date).filter(isFridayOff);
+    expect(fridays).toEqual([]);
+  });
+
+  it("every Friday from 2026-12-11 has an idea, and earlier Fridays are school days", () => {
+    expect(isFridayOff("2026-12-11")).toBe(true);
+    expect(isFridayOff("2026-12-18")).toBe(true);
+    expect(isFridayOff("2026-12-04")).toBe(false);
+    expect(isFridayOff("2026-12-14")).toBe(false);
+    expect(fridayIdea("2026-12-11")).not.toBe(fridayIdea("2026-12-18"));
+  });
 });

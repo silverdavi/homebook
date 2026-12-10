@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { AlertTriangle } from "lucide-react";
 import { getDay } from "@/lib/daily/week";
+import { fridayIdea, isFridayOff } from "@/lib/daily/fridays";
 import { MorningBrief } from "@/components/daily/MorningBrief";
 
 interface PageProps {
@@ -24,6 +25,25 @@ function displayDate(iso: string): string {
 export default async function DayPage({ params }: PageProps) {
   const { date } = await params;
   const day = getDay(date);
+  if (!day && isFridayOff(date)) {
+    return (
+      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-paper sm:p-8">
+        <p className="text-xs font-bold uppercase tracking-wider text-indigo-700">
+          Day off
+        </p>
+        <h1 className="mt-1 font-display text-2xl font-bold text-slate-900">
+          {displayDate(date)}: no school.
+        </h1>
+        <p className="mt-3 max-w-xl text-slate-700">
+          No exam, no sheets, no schedule. Fridays are off.
+        </p>
+        <p className="mt-3 max-w-xl text-slate-700">
+          If you want something to do, and only if you want: {fridayIdea(date)}
+        </p>
+        <p className="mt-3 text-sm text-slate-600">See you Monday at 9:30.</p>
+      </div>
+    );
+  }
   if (!day) {
     return (
       <div className="rounded-2xl border-2 border-amber-300 bg-amber-50 p-6 shadow-paper sm:p-8">

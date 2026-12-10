@@ -840,7 +840,7 @@ KINDS = {
     "2026-12-08": (part_set, part_practice),
     "2026-12-09": (cents_set, cents_practice),
     "2026-12-10": (temp_set, temp_practice),
-    "2026-12-11": (review_b_set, review_b_practice),
+    "2026-12-14": (review_b_set, review_b_practice),
 }
 
 

@@ -4,6 +4,9 @@ import { WeekIndex } from "@/components/daily/WeekIndex";
 import { Markdown } from "@/components/daily/Markdown";
 import { loadMarkdown } from "@/lib/daily/content/loader";
 
+// "Today" must be worked out per request, not frozen at build time.
+export const dynamic = "force-dynamic";
+
 export default function DailyIndexPage() {
   const today = todayIso();
   return (

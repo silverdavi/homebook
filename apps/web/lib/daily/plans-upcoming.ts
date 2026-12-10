@@ -1773,9 +1773,9 @@ export const UPCOMING_PLANS: Record<string, DayPlan> = {
     },
     { verse: "Exodus 36:17, twin plus yetiv", job: "Twin of 36:11, plus the rare mark yetiv. One solo." },
   ),
-  "2026-12-11": halfMorning(
+  "2026-12-14": halfMorning(
     {
-      material: "Friday • Day 63 short two-week-review sheet",
+      material: "Monday • Day 63 short two-week-review sheet",
       fromDad:
         "You have been doing great. The last stretch was a lot of new math, and you kept showing up for it. This morning is half bar mitzvah and half one calm idea. At 12:00 you are done.",
       deeper: "The extra on the desk is optional, and only after 12:00.",
@@ -1812,6 +1812,6 @@ export const UPCOMING_PLANS: Record<string, DayPlan> = {
         explainDone: "Written or said.",
       },
     },
-    { verse: "Exodus 36:12, a rare pair", job: "zinor, munach, segol. One recording. Last morning of the week." },
+    { verse: "Exodus 36:12, a rare pair", job: "zinor, munach, segol. One recording." },
   ),
 };

@@ -33,6 +33,21 @@ The website is canonical; the email is only a link. A missing date displays a cl
 
 `npx vitest run __tests__/daily/all-days.test.ts` from `apps/web` grades every question. Do that before pushing.
 
+## Writing the answer choices
+
+The wrong answers are real answers. A careful kid who half-knows the topic should find each one tempting. `lib/daily/content/banks/choice-lint.ts` checks this and the test suite runs it on every day from 2026-12-10.
+
+- **No filler, ever.** Never stretch a wrong answer with "not quite", "wrong", "none of these", or a phrase said twice. If a wrong answer is too short, write a better wrong answer.
+- **Build each wrong answer from a real mistake:** a nearby date or person from the same lesson (the 13th Amendment for Human Rights Day), the common misconception (a declaration that is a law), the wrong operation (multiply instead of divide), or a value one step off.
+- **Same shape.** All four options are the same kind of thing (four dates, four reasons, four numbers with the same unit) and about the same length. No silly options (a glow, a foot, a farm in Yellowstone).
+- **The right answer is not the longest one.** In each version it may be the longest in at most half the worded questions. Make it shorter, or make the wrong ones fuller; do not pad.
+- **One right answer.** No option that is also true, or arguably true.
+- Write the right answer first (`answerIndex` 0). `random_days.py` shuffles the order, so there is no position tell.
+
+## Fridays are off (from 11 Dec 2026)
+
+No school page and no exam on a Friday. Do not write `day-<Friday>.md` or a kickoff for a Friday; the test suite fails if a day lands on one. Every Friday at 8:50, `scripts/daily-morning.sh` sends `__tests__/smoke/friday-note.mjs` instead: subject "Day off", one optional idea, "See you Monday". `/daily/<Friday>` shows the same day-off card. The ideas rotate from `lib/daily/fridays.json`; to set one Friday's idea, add its date under `"dates"`.
+
 ## Deploy
 
 Push to `main`. `.github/workflows/deploy-frontend.yml` runs when the commit touches `apps/web/**`, `content/daily/**`, or the workflow file. The job SSHs in, `git reset --hard origin/main`, `npm ci`, `npm run build`, `sudo systemctl restart homebook-web`.
@@ -62,7 +77,7 @@ sudo systemctl enable --now daily-kickoff.timer
 systemctl list-timers daily-kickoff.timer
 ```
 
-Weekdays 8:50 AM America/New_York. `Persistent=true` runs it after a reboot if 8:50 was missed. Log: `/home/ubuntu/daily-kickoff.log`.
+Weekdays 8:50 AM America/New_York (Fridays send the day-off note). `Persistent=true` runs it after a reboot if 8:50 was missed. Log: `/home/ubuntu/daily-kickoff.log`.
 
 ### On this Mac (only if the server timer is off)
 

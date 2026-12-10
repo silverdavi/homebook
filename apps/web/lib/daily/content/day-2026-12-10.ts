@@ -31,8 +31,8 @@ function world(key: "a" | "b"): Question[] {
     ];
   }
   return [
-    choiceQ("b-h1", "history", "December 10 is Human Rights Day because…", ["The Universal Declaration of Human Rights was adopted that day in 1948", "The 13th Amendment was ratified that morning, not quite", "Yellowstone was signed into law that afternoon, not quite", "Braille published his alphabet that winter, not quite"], 0, "1948, at the United Nations.", HELP),
-    choiceQ("b-h2", "history", "The Declaration says, in plain words, that…", ["People have rights because they are people, not because a government is kind", "Rights begin at age 18 and not before, not quite, not quite", "Each country may pick which people count, not quite, not quite", "Rights apply only inside the United Nations building"], 0, "It is not a law by itself. It is the list countries said out loud.", HELP),
+    choiceQ("b-h1", "history", "December 10 is Human Rights Day because…", ["The UN adopted the Universal Declaration that day in 1948", "The 13th Amendment, ending slavery in the US, was ratified that day", "The United Nations was founded that day, right after World War II", "Nelson Mandela walked out of prison that day and thanked the world"], 0, "1948, at the United Nations.", HELP),
+    choiceQ("b-h2", "history", "The Declaration says, in plain words, that…", ["People have rights simply because they are people", "Rights come from your country, and each country decides who gets them", "Adults have rights, and children get them when they turn eighteen", "Every country must obey it, or the UN sends soldiers to enforce it"], 0, "It is not a law by itself. It is the list countries said out loud.", HELP),
     choiceQ("b-k1", "generalKnowledge", "A fall in temperature is a…", ["Negative change: you subtract", "Positive change: you always add the size", "Perimeter problem in disguise", "Fraction with a new denominator"], 0, "Down the number line.", HELP),
     choiceQ("b-k2", "generalKnowledge", "Passing through zero is allowed. 2° falling by 6 lands on…", ["−4°", "8°", "4°", "−8°"], 0, "2 − 6 = −4.", HELP),
   ];

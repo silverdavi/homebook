@@ -1,0 +1,15 @@
+{
+  "_about": "Fridays are off from 2026-12-11. One optional idea per Friday, in this order, then it repeats. Read by lib/daily/fridays.ts (the website) and __tests__/smoke/friday-note.mjs (the email). To set a specific Friday, add its date to \"dates\".",
+  "firstFriday": "2026-12-11",
+  "ideas": [
+    "Cook something with Mom. Your pick, start to finish.",
+    "Read a chapter or two of a book you like. Any book.",
+    "Listen once to the verse you are on at thesilvers.app/bar-mitzvah. Just listen. No recording.",
+    "Build the Mishkan curtains out of paper: ten linen strips 28 long, eleven goat-hair strips 30 long.",
+    "Go outside for an hour: a walk, a bike ride, or anywhere you choose.",
+    "Watch one film from the classic-films list (Extra 29 on teacher.ninja/daily).",
+    "Fix or build something in the house with your hands.",
+    "Pick one of the old extras on teacher.ninja/daily that looked fun and do it."
+  ],
+  "dates": {}
+}

@@ -1,0 +1,7 @@
+---
+description: How to write multiple-choice options for daily exams
+globs: apps/web/lib/daily/content/day-*.ts
+alwaysApply: false
+---
+
+Follow "Writing the answer choices" in `content/daily/OPS.md`. In short: wrong answers come from real mistakes, all four options have the same shape and about the same length, and the right answer is not usually the longest. Never pad an option ("not quite", repeated phrases). `banks/choice-lint.ts` enforces this in the tests.
