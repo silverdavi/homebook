@@ -44,6 +44,25 @@ export interface AchievementContext {
 
 const STORAGE_KEY_ACHIEVEMENTS = "achievements";
 
+/** Every game that calls trackGamePlayed. Polymath gold means playing all of them. */
+const GAME_IDS = [
+  "letter-rain", "word-builder",
+  "math-blitz", "fraction-fighter", "times-table", "fraction-lab", "decimal-dash", "graph-plotter", "graph-reading",
+  "element-match", "equation-balancer", "genetics-lab", "unit-converter", "science-study",
+  "timeline-dash", "geography", "fake-news-detective",
+  "maze-runner", "trace-learn", "color-lab", "connect-dots", "scratch-reveal",
+  "sudoku", "crossword", "word-search", "trivia-quiz", "nonogram", "number-puzzle",
+  "pattern-machine", "binary-bits", "debug-detective", "algorithm-arena",
+  "design-eye", "font-explorer", "layout-lab", "color-harmony",
+  "daily-challenge",
+] as const;
+
+/** Distinct known games played (ignores stray ids so Polymath can't be inflated). */
+function distinctGamesPlayed(c: AchievementContext): number {
+  const known: readonly string[] = GAME_IDS;
+  return Object.keys(c.gamesPlayedByGameId).filter((id) => known.includes(id)).length;
+}
+
 /**
  * Achievement thresholds — designed so:
  *   Bronze: accessible to beginners, a warm "good job" after a few minutes of play
@@ -76,9 +95,9 @@ export const MEDALS: MedalDef[] = [
   {
     id: "polymath",
     name: "Polymath",
-    bronze: { requirement: "Play 5 different games", check: (c) => Object.keys(c.gamesPlayedByGameId).length >= 5 },
-    silver: { requirement: "Play 15 different games", check: (c) => Object.keys(c.gamesPlayedByGameId).length >= 15 },
-    gold: { requirement: "Play all 38 games", check: (c) => Object.keys(c.gamesPlayedByGameId).length >= 38 },
+    bronze: { requirement: "Play 5 different games", check: (c) => distinctGamesPlayed(c) >= 5 },
+    silver: { requirement: "Play 15 different games", check: (c) => distinctGamesPlayed(c) >= 15 },
+    gold: { requirement: `Play all ${GAME_IDS.length} games`, check: (c) => distinctGamesPlayed(c) >= GAME_IDS.length },
   },
   {
     id: "perfectionist",
@@ -213,18 +232,6 @@ export const MEDALS: MedalDef[] = [
     gold: { requirement: "Score 4000", check: (c) => c.stats.gameId === "scratch-reveal" && (c.stats.score ?? 0) >= 4000 },
   },
 ];
-
-const GAME_IDS = [
-  "letter-rain", "word-builder",
-  "math-blitz", "fraction-fighter", "times-table", "fraction-lab", "decimal-dash", "graph-plotter", "graph-reading",
-  "element-match", "equation-balancer", "genetics-lab", "unit-converter", "science-study",
-  "timeline-dash", "geography", "fake-news-detective",
-  "maze-runner", "trace-learn", "color-lab", "connect-dots", "scratch-reveal",
-  "sudoku", "crossword", "word-search", "trivia-quiz", "nonogram", "number-puzzle",
-  "pattern-machine", "binary-bits", "debug-detective", "algorithm-arena",
-  "design-eye", "font-explorer", "layout-lab", "color-harmony",
-  "daily-challenge",
-] as const;
 
 export function getAchievements(): Record<string, MedalTier> {
   try {

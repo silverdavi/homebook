@@ -5,6 +5,7 @@ import {
   checkAchievements,
   getMedalDef,
   MEDALS,
+  GAME_IDS,
   type GameStats,
   type MedalTier,
 } from "@/lib/games/achievements";
@@ -91,8 +92,9 @@ describe("getMedalDef", () => {
 });
 
 describe("MEDALS definitions", () => {
-  it("has 12 medals", () => {
-    expect(MEDALS).toHaveLength(12);
+  it("has 22 medals with unique ids", () => {
+    expect(MEDALS).toHaveLength(22);
+    expect(new Set(MEDALS.map((m) => m.id)).size).toBe(MEDALS.length);
   });
 
   it("each medal has id, name, bronze, silver, gold", () => {
@@ -110,25 +112,31 @@ describe("MEDALS definitions", () => {
 });
 
 describe("checkAchievements — First Steps", () => {
-  it("earns bronze after 1 game", () => {
+  it("earns nothing after 2 games", () => {
     const stats: GameStats = { gameId: "math-blitz" };
-    const result = checkAchievements(stats, 1, { "math-blitz": 1 });
+    const result = checkAchievements(stats, 2, { "math-blitz": 2 });
+    expect(result.find((a) => a.medalId === "first-steps")).toBeUndefined();
+  });
+
+  it("earns bronze after 3 games", () => {
+    const stats: GameStats = { gameId: "math-blitz" };
+    const result = checkAchievements(stats, 3, { "math-blitz": 3 });
     const firstSteps = result.find((a) => a.medalId === "first-steps");
     expect(firstSteps).toBeDefined();
     expect(firstSteps!.tier).toBe("bronze");
   });
 
-  it("earns silver after 10 games", () => {
+  it("earns silver after 25 games", () => {
     const stats: GameStats = { gameId: "math-blitz" };
-    const result = checkAchievements(stats, 10, { "math-blitz": 10 });
+    const result = checkAchievements(stats, 25, { "math-blitz": 25 });
     const firstSteps = result.find((a) => a.medalId === "first-steps");
     expect(firstSteps).toBeDefined();
     expect(firstSteps!.tier).toBe("silver");
   });
 
-  it("earns gold after 50 games", () => {
+  it("earns gold after 100 games", () => {
     const stats: GameStats = { gameId: "math-blitz" };
-    const result = checkAchievements(stats, 50, { "math-blitz": 50 });
+    const result = checkAchievements(stats, 100, { "math-blitz": 100 });
     const firstSteps = result.find((a) => a.medalId === "first-steps");
     expect(firstSteps).toBeDefined();
     expect(firstSteps!.tier).toBe("gold");
@@ -144,8 +152,16 @@ describe("checkAchievements — Sharpshooter", () => {
     expect(medal!.tier).toBe("bronze");
   });
 
-  it("earns gold at 100% accuracy", () => {
-    const stats: GameStats = { gameId: "math-blitz", accuracy: 100 };
+  it("earns only silver at 100% accuracy with fewer than 30 solved", () => {
+    const stats: GameStats = { gameId: "math-blitz", accuracy: 100, solved: 29 };
+    const result = checkAchievements(stats, 1, { "math-blitz": 1 });
+    const medal = result.find((a) => a.medalId === "sharpshooter");
+    expect(medal).toBeDefined();
+    expect(medal!.tier).toBe("silver");
+  });
+
+  it("earns gold at 100% accuracy with 30+ solved", () => {
+    const stats: GameStats = { gameId: "math-blitz", accuracy: 100, solved: 30 };
     const result = checkAchievements(stats, 1, { "math-blitz": 1 });
     const medal = result.find((a) => a.medalId === "sharpshooter");
     expect(medal).toBeDefined();
@@ -161,8 +177,14 @@ describe("checkAchievements — Sharpshooter", () => {
 });
 
 describe("checkAchievements — Speed Demon (Letter Rain specific)", () => {
-  it("earns bronze at 15 LPM in letter-rain", () => {
-    const stats: GameStats = { gameId: "letter-rain", lpm: 15 };
+  it("does not earn at 19 LPM in letter-rain", () => {
+    const stats: GameStats = { gameId: "letter-rain", lpm: 19 };
+    const result = checkAchievements(stats, 1, { "letter-rain": 1 });
+    expect(result.find((a) => a.medalId === "speed-demon")).toBeUndefined();
+  });
+
+  it("earns bronze at 20 LPM in letter-rain", () => {
+    const stats: GameStats = { gameId: "letter-rain", lpm: 20 };
     const result = checkAchievements(stats, 1, { "letter-rain": 1 });
     const medal = result.find((a) => a.medalId === "speed-demon");
     expect(medal).toBeDefined();
@@ -178,33 +200,43 @@ describe("checkAchievements — Speed Demon (Letter Rain specific)", () => {
 });
 
 describe("checkAchievements — Polymath", () => {
-  it("earns bronze when 3 different games played", () => {
+  it("earns bronze when 5 different games played", () => {
     const stats: GameStats = { gameId: "math-blitz" };
-    const result = checkAchievements(stats, 3, {
+    const result = checkAchievements(stats, 5, {
       "math-blitz": 1,
       "letter-rain": 1,
       "word-builder": 1,
+      "fraction-fighter": 1,
+      "element-match": 1,
     });
     const medal = result.find((a) => a.medalId === "polymath");
     expect(medal).toBeDefined();
     expect(medal!.tier).toBe("bronze");
   });
 
-  it("earns gold when 7+ games played", () => {
+  it("ignores unknown game ids", () => {
     const stats: GameStats = { gameId: "math-blitz" };
-    const gamesPlayed = {
-      "math-blitz": 1,
-      "letter-rain": 1,
-      "word-builder": 1,
-      "fraction-fighter": 1,
-      "element-match": 1,
-      "times-table": 1,
-      "fraction-lab": 1,
-    };
-    const result = checkAchievements(stats, 7, gamesPlayed);
+    const result = checkAchievements(stats, 5, {
+      "math-blitz": 1, "bogus-1": 1, "bogus-2": 1, "bogus-3": 1, "bogus-4": 1,
+    });
+    expect(result.find((a) => a.medalId === "polymath")).toBeUndefined();
+  });
+
+  it("earns silver with 15 games but not gold", () => {
+    const stats: GameStats = { gameId: "math-blitz" };
+    const played = Object.fromEntries(GAME_IDS.slice(0, 15).map((id) => [id, 1]));
+    const medal = checkAchievements(stats, 15, played).find((a) => a.medalId === "polymath");
+    expect(medal!.tier).toBe("silver");
+  });
+
+  it("earns gold when every game has been played (reachable)", () => {
+    const stats: GameStats = { gameId: "math-blitz" };
+    const played = Object.fromEntries(GAME_IDS.map((id) => [id, 1]));
+    const result = checkAchievements(stats, GAME_IDS.length, played);
     const medal = result.find((a) => a.medalId === "polymath");
     expect(medal).toBeDefined();
     expect(medal!.tier).toBe("gold");
+    expect(getMedalDef("polymath")!.gold.requirement).toBe(`Play all ${GAME_IDS.length} games`);
   });
 });
 
@@ -212,11 +244,11 @@ describe("checkAchievements — does not re-earn", () => {
   it("does not return already-earned medals at same tier", () => {
     // First call earns bronze
     const stats: GameStats = { gameId: "math-blitz" };
-    const first = checkAchievements(stats, 1, { "math-blitz": 1 });
+    const first = checkAchievements(stats, 3, { "math-blitz": 3 });
     expect(first.find((a) => a.medalId === "first-steps")).toBeDefined();
 
     // Second call with same stats should not re-earn
-    const second = checkAchievements(stats, 1, { "math-blitz": 1 });
+    const second = checkAchievements(stats, 3, { "math-blitz": 3 });
     expect(second.find((a) => a.medalId === "first-steps")).toBeUndefined();
   });
 });
