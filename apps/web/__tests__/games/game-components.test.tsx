@@ -146,12 +146,14 @@ describe("FractionFighterGame", () => {
     expect(container.querySelector("h1")?.textContent).toBe("Fraction Fighter");
   });
 
-  it("has a Fight button", async () => {
+  // The single "Fight!" button became a mode picker in d153a36.
+  it("has a start button for each mode", async () => {
     const { FractionFighterGame } = await import("@/components/games/FractionFighterGame");
     render(<FractionFighterGame />);
-    const buttons = screen.getAllByRole("button");
-    const fightBtn = buttons.find((b) => b.textContent?.includes("Fight"));
-    expect(fightBtn).toBeTruthy();
+    const labels = screen.getAllByRole("button").map((b) => b.textContent ?? "");
+    for (const mode of ["Which is Bigger?", "Which is Smaller?", "Equal or Not?", "Mixed Challenge", "Practice"]) {
+      expect(labels.some((t) => t.includes(mode))).toBe(true);
+    }
   });
 });
 
