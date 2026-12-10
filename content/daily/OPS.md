@@ -16,8 +16,8 @@ He opens the page, studies alone, picks exam A or B. One attempt per version. Th
 
 | | Path | Use it for |
 |---|---|---|
-| Product | `/Users/davidsilver/dev/commercial/homebook` | Days, exams, emails, deploy |
-| Family record | `/Users/davidsilver/dev/family/adam/08-homeschool-loi-2026-09-18/` | LOI, IHIP, quarterly logs. Not the daily page. |
+| Product | `/Users/dsilver/dev/remiza/homebook` | Days, exams, emails, deploy |
+| Family record | `/Users/dsilver/dev/silverdavi/family/adam/08-homeschool-loi-2026-09-18/` | LOI, IHIP, quarterly logs. Not the daily page. |
 
 Either chat can do the work. The files that matter are in homebook.
 
@@ -67,7 +67,7 @@ Weekdays 8:50 AM America/New_York. `Persistent=true` runs it after a reboot if 8
 ### On this Mac (only if the server timer is off)
 
 ```bash
-cp /Users/davidsilver/dev/commercial/homebook/infra/launchd/me.dichotomies.daily-kickoff.plist ~/Library/LaunchAgents/
+cp /Users/dsilver/dev/remiza/homebook/infra/launchd/me.dichotomies.daily-kickoff.plist ~/Library/LaunchAgents/
 launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/me.dichotomies.daily-kickoff.plist
 ```
 
@@ -76,7 +76,7 @@ Same clock, weekdays 8:50. Log: `~/Library/Logs/daily-kickoff.log`. Unload with 
 Cron does the same job if launchd is unwanted. Only one of the three.
 
 ```cron
-50 8 * * 1-5 /bin/bash /Users/davidsilver/dev/commercial/homebook/scripts/daily-morning.sh >> "$HOME/Library/Logs/daily-kickoff.log" 2>&1
+50 8 * * 1-5 /bin/bash /Users/dsilver/dev/remiza/homebook/scripts/daily-morning.sh >> "$HOME/Library/Logs/daily-kickoff.log" 2>&1
 ```
 
 Send by hand, from `apps/web`:

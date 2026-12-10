@@ -7,7 +7,7 @@
   <key>ProgramArguments</key>
   <array>
     <string>/bin/bash</string>
-    <string>/Users/davidsilver/dev/commercial/homebook/scripts/daily-morning.sh</string>
+    <string>/Users/dsilver/dev/remiza/homebook/scripts/daily-morning.sh</string>
   </array>
   <key>StartCalendarInterval</key>
   <array>
@@ -18,8 +18,8 @@
     <dict><key>Weekday</key><integer>5</integer><key>Hour</key><integer>8</integer><key>Minute</key><integer>50</integer></dict>
   </array>
   <key>StandardOutPath</key>
-  <string>/Users/davidsilver/Library/Logs/daily-kickoff.log</string>
+  <string>/Users/dsilver/Library/Logs/daily-kickoff.log</string>
   <key>StandardErrorPath</key>
-  <string>/Users/davidsilver/Library/Logs/daily-kickoff.log</string>
+  <string>/Users/dsilver/Library/Logs/daily-kickoff.log</string>
 </dict>
 </plist>
