@@ -44,6 +44,10 @@ The wrong answers are real answers. A careful kid who half-knows the topic shoul
 - **One right answer.** No option that is also true, or arguably true.
 - Write the right answer first (`answerIndex` 0). `random_days.py` shuffles the order, so there is no position tell.
 
+## Printing the sheets (this Mac)
+
+`scripts/daily-print.sh` prints today's PDFs from `content/daily/print/` (math, World, extra) to the HP 4301, once per day. A launchd job on the M5 runs it Monday–Thursday at 8:40: `infra/launchd/me.dichotomies.daily-print.plist`, log `~/Library/Logs/daily-print.log`. The PDFs are gitignored, so they must be built on this Mac. Set `DAILY_PRINTER` to use another printer.
+
 ## Fridays are off (from 11 Dec 2026)
 
 No school page and no exam on a Friday. Do not write `day-<Friday>.md` or a kickoff for a Friday; the test suite fails if a day lands on one. Every Friday at 8:50, `scripts/daily-morning.sh` sends `__tests__/smoke/friday-note.mjs` instead: subject "Day off", one optional idea, "See you Monday". `/daily/<Friday>` shows the same day-off card. The ideas rotate from `lib/daily/fridays.json`; to set one Friday's idea, add its date under `"dates"`.

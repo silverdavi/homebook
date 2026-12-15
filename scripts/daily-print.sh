@@ -6,6 +6,8 @@ set -euo pipefail
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 DATE="$(TZ=America/New_York date +%F)"
 STAMP_DIR="$HOME/.daily-print"
+# The HP 4301 as this Mac (M5) names it. The M4 called it HP_Color_LaserJet_Pro_MFP_4301__CC8F25_.
+PRINTER="${DAILY_PRINTER:-HP_Color_LaserJet_4301}"
 mkdir -p "$STAMP_DIR"
 [[ -f "$STAMP_DIR/$DATE" ]] && { echo "already printed $DATE"; exit 0; }
 
@@ -23,7 +25,6 @@ files=(${math[@]+"${math[@]}"} ${world[@]+"${world[@]}"} ${extra[@]+"${extra[@]}
 [[ ${#files[@]} -eq 0 ]] && { echo "nothing to print for $DATE"; exit 0; }
 
 for f in "${files[@]}"; do
-  lp -d HP_Color_LaserJet_Pro_MFP_4301__CC8F25_ -o InputSlot=tray-2 -o PageSize=Letter \
-    -o Duplex=DuplexNoTumble -o ColorModel=RGB "$f"
+  lp -d "$PRINTER" -o PageSize=Letter -o Duplex=DuplexNoTumble "$f"
 done
 touch "$STAMP_DIR/$DATE"
