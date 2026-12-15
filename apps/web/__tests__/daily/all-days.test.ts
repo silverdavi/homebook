@@ -17,6 +17,7 @@ import {
   WEEK14,
   WEEK15,
   WEEK16,
+  WEEK17,
 } from "@/lib/daily/week";
 import { gradeOne } from "@/lib/daily/grading";
 import {
@@ -71,8 +72,9 @@ describe("WEEK structure", () => {
     expect(WEEK14.length).toBeGreaterThanOrEqual(1);
     expect(WEEK15).toHaveLength(5);
     expect(WEEK16).toHaveLength(5);
+    expect(WEEK17.length).toBeGreaterThanOrEqual(1);
     expect(WEEK).toHaveLength(
-      43 + WEEK13.length + WEEK14.length + WEEK15.length + WEEK16.length,
+      43 + WEEK13.length + WEEK14.length + WEEK15.length + WEEK16.length + WEEK17.length,
     );
   });
 

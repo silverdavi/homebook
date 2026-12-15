@@ -1773,6 +1773,47 @@ export const UPCOMING_PLANS: Record<string, DayPlan> = {
     },
     { verse: "Exodus 36:17, twin plus yetiv", job: "Twin of 36:11, plus the rare mark yetiv. One solo." },
   ),
+  "2026-12-15": halfMorning(
+    {
+      material: "Tuesday • Day 64 short signs sheet",
+      fromDad:
+        "Last week went well. Fractions, change and place value are solid. Today is one small fix: minus signs, slowly. At 12:00 you are done.",
+      deeper: "If you finish early, read the Bill of Rights table once more.",
+      introduction: {
+        newToday: "Adding and subtracting when the answer crosses zero, or starts below it.",
+        buildsOn: "Day 62's temperature through zero.",
+        whyItMatters: "Most of the points you lost lately were one sign.",
+      },
+      learn: {
+        title: "Cross zero on purpose",
+        read: "Read the three examples in the lesson.",
+        readDone: "You can say: down to zero first, then the rest.",
+        example: "Copy the three examples.",
+        exampleDone: "All three are written with the sign.",
+        practice: "The sheet is the practice.",
+        practiceDone: "The guided problems show a first step.",
+      },
+      practice: {
+        title: "The sheet",
+        finish: "Finish the sheet. Circle every answer below zero.",
+        finishDone: "All 8 answers are written.",
+        check: "Check with the answer side.",
+        checkDone: "Every answer is marked or circled.",
+        correct: "Redo a miss once. Then leave it.",
+        correctDone: "Each miss has one retry.",
+      },
+      apply: {
+        title: "World, inside the lesson",
+        review: "Read the three-document table.",
+        reviewDone: "You can match 1791, 1865, 1948 to their documents.",
+        task: "No separate World sheet today.",
+        taskDone: "The table is enough.",
+        explain: "Say one sentence on who each document is for.",
+        explainDone: "Said or written.",
+      },
+    },
+    { verse: "Exodus 36:8–13, in order", job: "The first half, verse into verse. Shadow once, then solo once. Send one recording of the half to Dad." },
+  ),
   "2026-12-14": halfMorning(
     {
       material: "Monday • Day 63 short two-week-review sheet",

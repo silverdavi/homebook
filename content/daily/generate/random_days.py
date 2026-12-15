@@ -814,6 +814,30 @@ def review_b_practice(rng):
     return problems, guided
 
 
+# ---------- Dec 15: signs, adding and subtracting ----------
+def signs_set(rng):
+    big_fall = []
+    for _ in range(2):
+        a = rng.randint(2, 9)
+        big_fall.append([a, -(a + rng.randint(3, 9))])  # start, change -> crosses zero by a lot
+    neg_minus = [[-rng.randint(2, 9), -rng.randint(2, 9)] for _ in range(2)]  # -a then falls b
+    minus_neg = [[rng.randint(-6, 9), rng.randint(2, 8)] for _ in range(2)]  # a - (-b)
+    return {"fall": big_fall, "negfall": neg_minus, "minusneg": minus_neg}
+
+
+def signs_practice(rng):
+    v = signs_set(rng)
+    w = signs_set(rng)
+    rows = []
+    for a, d in (v["fall"] + w["fall"])[:3]:
+        rows.append((f"{a} + {bracket(d)}", signed(a + d)))
+    for a, d in (v["negfall"] + w["negfall"])[:3]:
+        rows.append((f"{bracket(a)} + {bracket(d)}", signed(a + d)))
+    for a, b in v["minusneg"]:
+        rows.append((f"{bracket(a)} − (−{b})", signed(a + b)))
+    guided = {1: "down to 0 first, then the rest below 0", 3: "go down from 0", 4: "already below 0: go further down", 7: "minus a minus is plus"}
+    return rows, guided
+
 KINDS = {
     "2026-10-29": (scale_set, scale_practice),
     "2026-10-30": (average_set, average_practice),
@@ -841,6 +865,7 @@ KINDS = {
     "2026-12-09": (cents_set, cents_practice),
     "2026-12-10": (temp_set, temp_practice),
     "2026-12-14": (review_b_set, review_b_practice),
+    "2026-12-15": (signs_set, signs_practice),
 }
 
 

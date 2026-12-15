@@ -211,6 +211,15 @@ MATH = {
                  "Passing zero is allowed."),
         495,
     ),
+    "2026-12-15": (
+        sheets.Sheet("2026-12-15", 64, "Signs, slowly", "signs",
+                     "Cross zero on purpose: down to 0 first, then the rest.", []),
+        examples("3 + (−8):  down 3 to 0, then 5 more  →  −5",
+                 "(−4) + (−3):  both down  →  −7",
+                 "5 − (−2):  minus a minus is plus  →  7",
+                 "Did I cross zero, and by how much?"),
+        495,
+    ),
     "2026-12-11": (
         sheets.Sheet("2026-12-11", 63, "Two calm weeks", "two-week-review",
                      "Tops stay, bottoms stay. Of: divide then multiply. Change: subtract. Temperature: through zero.", []),

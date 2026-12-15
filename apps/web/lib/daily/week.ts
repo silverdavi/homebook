@@ -63,6 +63,7 @@ import { day20261208 } from "./content/day-2026-12-08";
 import { day20261209 } from "./content/day-2026-12-09";
 import { day20261210 } from "./content/day-2026-12-10";
 import { day20261214 } from "./content/day-2026-12-14";
+import { day20261215 } from "./content/day-2026-12-15";
 
 export const WEEK1: Day[] = [
   day20260512,
@@ -142,6 +143,7 @@ export const WEEK16: Day[] = [
   day20261210,
   day20261214,
 ];
+export const WEEK17: Day[] = [day20261215];
 
 export interface WeekSpec {
   id: number;
@@ -387,6 +389,30 @@ export const WEEKS: WeekSpec[] = [
       WEEK15.length +
       1,
   },
+  {
+    id: 17,
+    label: "Week 17 — Dec 15–17",
+    introFile: "WEEK-2026-12-15.md",
+    days: WEEK17,
+    startDayNumber:
+      WEEK1.length +
+      WEEK2.length +
+      WEEK3.length +
+      WEEK4.length +
+      WEEK5.length +
+      WEEK6.length +
+      WEEK7.length +
+      WEEK8.length +
+      WEEK9.length +
+      WEEK10.length +
+      WEEK11.length +
+      WEEK12.length +
+      WEEK13.length +
+      WEEK14.length +
+      WEEK15.length +
+      WEEK16.length +
+      1,
+  },
 ];
 
 /** Backward-compat: the full flat list of days across all weeks. */
@@ -407,6 +433,7 @@ export const WEEK: Day[] = [
   ...WEEK14,
   ...WEEK15,
   ...WEEK16,
+  ...WEEK17,
 ];
 
 export const WEEK_RANGE = {
