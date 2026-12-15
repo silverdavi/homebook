@@ -64,6 +64,8 @@ import { day20261209 } from "./content/day-2026-12-09";
 import { day20261210 } from "./content/day-2026-12-10";
 import { day20261214 } from "./content/day-2026-12-14";
 import { day20261215 } from "./content/day-2026-12-15";
+import { day20261216 } from "./content/day-2026-12-16";
+import { day20261217 } from "./content/day-2026-12-17";
 
 export const WEEK1: Day[] = [
   day20260512,
@@ -143,7 +145,7 @@ export const WEEK16: Day[] = [
   day20261210,
   day20261214,
 ];
-export const WEEK17: Day[] = [day20261215];
+export const WEEK17: Day[] = [day20261215, day20261216, day20261217];
 
 export interface WeekSpec {
   id: number;

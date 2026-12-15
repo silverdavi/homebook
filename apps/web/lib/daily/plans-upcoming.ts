@@ -1814,6 +1814,88 @@ export const UPCOMING_PLANS: Record<string, DayPlan> = {
     },
     { verse: "Exodus 36:8–13, in order", job: "The first half, verse into verse. Shadow once, then solo once. Send one recording of the half to Dad." },
   ),
+  "2026-12-16": halfMorning(
+    {
+      material: "Wednesday • Day 65 short triangle sheet",
+      fromDad:
+        "Yesterday was signs. Today is the one other place answers slipped: the half in triangle area. At 12:00 you are done.",
+      deeper: "If you finish early, draw one rectangle and cut it into two triangles.",
+      introduction: {
+        newToday: "Triangle area as half of a rectangle.",
+        buildsOn: "Day 49's triangles, and rectangle area.",
+        whyItMatters: "Every triangle answer in November was exactly double.",
+      },
+      learn: {
+        title: "Half the rectangle",
+        read: "Read the lesson and both examples.",
+        readDone: "You can say why a triangle is half a rectangle.",
+        example: "Copy both examples.",
+        exampleDone: "Both are written, with every step.",
+        practice: "The sheet is the practice.",
+        practiceDone: "The guided problems show a first step.",
+      },
+      practice: {
+        title: "The sheet",
+        finish: "Finish the sheet. Write ÷ 2 before you multiply.",
+        finishDone: "All 8 answers are written.",
+        check: "Check with the answer side.",
+        checkDone: "Every answer is marked or circled.",
+        correct: "Redo a miss once. Then leave it.",
+        correctDone: "Each miss has one retry.",
+      },
+      apply: {
+        title: "World, inside the lesson",
+        review: "Read the Boston Tea Party paragraph.",
+        reviewDone: "You can say what no taxation without representation means.",
+        task: "No separate World sheet today.",
+        taskDone: "The lesson is enough.",
+        explain: "One sentence is enough if you want to write one.",
+        explainDone: "Written or said.",
+      },
+    },
+    { verse: "Exodus 36:14–19, in order", job: "The second half, with two twins. First recording of 36:16 to 36:19. Send one recording of the half to Dad." },
+  ),
+  "2026-12-17": halfMorning(
+    {
+      material: "Thursday • Day 66 short percent sheet",
+      fromDad:
+        "You know all twelve verses. Today they become one reading. School is percent, which is a fraction you already get right. Tomorrow is off.",
+      deeper: "If you finish early, find 10% of three prices in the house.",
+      introduction: {
+        newToday: "Percent of a number, as a fraction.",
+        buildsOn: "A fraction of a number (Day 60), right every time.",
+        whyItMatters: "Sales, tips and tests all use percent.",
+      },
+      learn: {
+        title: "Percent is out of 100",
+        read: "Read the lesson and both examples.",
+        readDone: "You can say 25% is 1/4 and 75% is 3/4.",
+        example: "Copy both examples.",
+        exampleDone: "Both are written, with every step.",
+        practice: "The sheet is the practice.",
+        practiceDone: "The guided problems show a first step.",
+      },
+      practice: {
+        title: "The sheet",
+        finish: "Finish the sheet. Write the fraction first.",
+        finishDone: "All 8 answers are written.",
+        check: "Check with the answer side.",
+        checkDone: "Every answer is marked or circled.",
+        correct: "Redo a miss once. Then leave it.",
+        correctDone: "Each miss has one retry.",
+      },
+      apply: {
+        title: "World, inside the lesson",
+        review: "Read the Wright brothers paragraph.",
+        reviewDone: "You can say what happened at Kitty Hawk in 1903.",
+        task: "No separate World sheet today.",
+        taskDone: "The lesson is enough.",
+        explain: "One sentence is enough if you want to write one.",
+        explainDone: "Written or said.",
+      },
+    },
+    { verse: "The whole aliyah, 36:8–19", job: "Start to finish. Shadow once, then one solo take for Dad. If a verse slips, keep going." },
+  ),
   "2026-12-14": halfMorning(
     {
       material: "Monday • Day 63 short two-week-review sheet",

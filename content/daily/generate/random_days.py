@@ -838,6 +838,47 @@ def signs_practice(rng):
     guided = {1: "down to 0 first, then the rest below 0", 3: "go down from 0", 4: "already below 0: go further down", 7: "minus a minus is plus"}
     return rows, guided
 
+# ---------- Dec 16: triangle = half a rectangle (short) ----------
+def tri_half_set(rng):
+    v = triangle_set(rng)
+    return {"area": v["area"][:2], "rect": v["rect"][:2], "missing": v["missing"][:2]}
+
+
+def tri_half_practice(rng):
+    v = triangle_set(rng)
+    problems = (
+        [(f"Rectangle {b} × {h} cut in 2. One triangle?", f"{b * h // 2} cm²") for b, h in v["rect"][:3]]
+        + [(f"Triangle: base {b}, height {h}. Area?", f"{b * h // 2} cm²") for b, h in v["area"][:3]]
+        + [(f"Triangle area {a}, base {b}. Height?", f"{2 * a // b} cm") for a, b in v["missing"][:2]]
+    )
+    (b1, h1), (b4, h4) = v["rect"][0], v["area"][0]
+    a7, b7 = v["missing"][0]
+    guided = {
+        1: f"rectangle {b1} × {h1} = __;  half = __",
+        4: f"{b4} × {h4} = __;  ÷ 2 = __  (do not forget the half)",
+        7: f"{a7} × 2 = __;  ÷ {b7} = __",
+    }
+    return problems, guided
+
+
+# ---------- Dec 17: percent is a fraction you know ----------
+PERCENTS = {10: (1, 10), 20: (1, 5), 25: (1, 4), 50: (1, 2), 75: (3, 4)}
+
+
+def percent_set(rng):
+    def whole(p):
+        num, den = PERCENTS[p]
+        return rng.choice([n for n in range(20, 401, 4 if den == 4 else (10 if den == 10 else den)) if n % den == 0 and n % 10 == 0])
+    picks = [10, 10, rng.choice([25, 50]), rng.choice([25, 50]), 20, 75]
+    return {"of": [[p, whole(p)] for p in picks]}
+
+
+def percent_practice(rng):
+    v = percent_set(rng)["of"] + percent_set(rng)["of"][:2]
+    problems = [(f"{p}% of {n}", f"{n * PERCENTS[p][0] // PERCENTS[p][1]}") for p, n in v]
+    guided = {1: "10% = 1/10: divide by 10", 3: "25% = 1/4, 50% = 1/2", 5: "20% = 1/5: divide by 5", 6: "75% = 3/4: divide by 4, times 3"}
+    return problems, guided
+
 KINDS = {
     "2026-10-29": (scale_set, scale_practice),
     "2026-10-30": (average_set, average_practice),
@@ -866,6 +907,8 @@ KINDS = {
     "2026-12-10": (temp_set, temp_practice),
     "2026-12-14": (review_b_set, review_b_practice),
     "2026-12-15": (signs_set, signs_practice),
+    "2026-12-16": (tri_half_set, tri_half_practice),
+    "2026-12-17": (percent_set, percent_practice),
 }
 
 
