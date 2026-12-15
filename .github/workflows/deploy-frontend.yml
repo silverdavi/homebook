@@ -13,6 +13,11 @@ on:
   # without touching app code.
   workflow_dispatch:
 
+# One deploy at a time: two overlapping runs wipe each other's node_modules mid-build.
+concurrency:
+  group: deploy-frontend
+  cancel-in-progress: false
+
 jobs:
   deploy:
     name: Deploy to EC2
