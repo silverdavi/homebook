@@ -242,7 +242,8 @@ describe("All 8 days × 2 versions × all questions are valid + gradeable", () =
     describe(`${day.date} — ${day.title}`, () => {
       it("has at least 18 questions per version", () => {
         // Half-mornings from Nov 30 are a short exam on purpose: one idea, about 20 minutes.
-        const minimum = day.date >= "2026-11-30" ? 7 : 18;
+        // 2026-12-16 is a shorter day Adam asked for: 6 questions.
+        const minimum = day.date === "2026-12-16" ? 6 : day.date >= "2026-11-30" ? 7 : 18;
         expect(day.versionA.length).toBeGreaterThanOrEqual(minimum);
         expect(day.versionB.length).toBeGreaterThanOrEqual(minimum);
       });

@@ -1,160 +1,152 @@
 {
   "date": "2026-12-16",
   "generator": "content/daily/generate/random_days.py",
-  "seed": 15587615239434813887,
+  "seed": 12292185759788003324,
   "a": {
     "area": [
       [
-        5,
-        10
+        3,
+        16
       ],
       [
-        15,
-        4
+        13,
+        12
       ]
     ],
     "rect": [
       [
-        13,
-        2
+        10,
+        10
       ],
       [
-        2,
-        9
+        5,
+        14
       ]
     ],
     "missing": [
       [
-        28,
+        84,
         14
       ],
       [
-        90,
-        12
+        35,
+        5
       ]
     ]
   },
   "b": {
     "area": [
       [
-        14,
-        15
+        6,
+        12
       ],
       [
-        4,
-        11
+        5,
+        6
       ]
     ],
     "rect": [
       [
-        16,
-        5
+        5,
+        4
       ],
       [
         16,
-        12
+        6
       ]
     ],
     "missing": [
       [
-        18,
-        12
+        45,
+        10
       ],
       [
-        80,
-        16
+        65,
+        10
       ]
     ]
   },
   "order": {
     "a-h1": [
-      1,
-      2,
-      0,
-      3
-    ],
-    "a-h2": [
       3,
       0,
       2,
       1
     ],
+    "a-h2": [
+      2,
+      1,
+      0,
+      3
+    ],
     "a-k1": [
+      2,
       0,
       1,
-      3,
-      2
+      3
     ],
     "a-k2": [
       1,
-      0,
       2,
-      3
+      3,
+      0
     ],
     "b-h1": [
       3,
+      1,
       0,
-      2,
-      1
+      2
     ],
     "b-h2": [
       3,
-      2,
       1,
+      2,
       0
     ],
     "b-k1": [
-      3,
       2,
-      0,
-      1
+      3,
+      1,
+      0
     ],
     "b-k2": [
       2,
-      0,
       1,
+      0,
       3
     ]
   },
   "practice": {
     "problems": [
       [
-        "Rectangle 10 × 2 cut in 2. One triangle?",
-        "10 cm²"
+        "Rectangle 10 × 3 cut in 2. One triangle?",
+        "15 cm²"
       ],
       [
-        "Rectangle 8 × 7 cut in 2. One triangle?",
-        "28 cm²"
+        "Rectangle 12 × 3 cut in 2. One triangle?",
+        "18 cm²"
       ],
       [
-        "Rectangle 16 × 12 cut in 2. One triangle?",
-        "96 cm²"
+        "Triangle: base 12, height 9. Area?",
+        "54 cm²"
       ],
       [
-        "Triangle: base 5, height 8. Area?",
-        "20 cm²"
+        "Triangle: base 2, height 7. Area?",
+        "7 cm²"
       ],
       [
-        "Triangle: base 14, height 12. Area?",
-        "84 cm²"
+        "Triangle: base 11, height 12. Area?",
+        "66 cm²"
       ],
       [
-        "Triangle: base 16, height 10. Area?",
-        "80 cm²"
-      ],
-      [
-        "Triangle area 14, base 4. Height?",
-        "7 cm"
-      ],
-      [
-        "Triangle area 77, base 14. Height?",
-        "11 cm"
+        "Triangle area 75, base 10. Height?",
+        "15 cm"
       ]
     ],
     "guided": {
-      "1": "rectangle 10 × 2 = __;  half = __",
-      "4": "5 × 8 = __;  ÷ 2 = __  (do not forget the half)",
-      "7": "14 × 2 = __;  ÷ 4 = __"
+      "1": "rectangle 10 × 3 = __;  half = __",
+      "3": "12 × 9 = __;  ÷ 2 = __  (do not forget the half)",
+      "6": "75 × 2 = __;  ÷ 10 = __"
     }
   }
 }

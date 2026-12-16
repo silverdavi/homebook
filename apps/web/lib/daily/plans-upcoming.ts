@@ -1,4 +1,4 @@
-import type { DayPlan } from "./types";
+import type { DayPlan, DayPlanBreakBlock, DayPlanExamBlock, DayPlanWorkBlock } from "./types";
 
 interface Copy {
   material: string;
@@ -189,6 +189,37 @@ function halfMorning(
       },
     ],
   };
+}
+
+/** Adam asked for a shorter day and Dad agreed: same plan, about 30% less, done at 11:15. */
+function shorterMorning(plan: DayPlan): DayPlan {
+  plan.scheduledEndTime = "11:15";
+  plan.phoneUntil = "11:15";
+  plan.deviceRule =
+    "Phone away. Computer only for thesilvers.app/bar-mitzvah until 10:20, then only for teacher.ninja. The morning ends at 11:15.";
+  plan.endRule = "Shorter day today, as you asked: 9:30 to 11:15. At 11:15 the day is over.";
+  const [chant, rest, school, exam] = plan.blocks as [
+    DayPlanWorkBlock,
+    DayPlanBreakBlock,
+    DayPlanWorkBlock,
+    DayPlanExamBlock,
+  ];
+  chant.time = "9:30–10:20";
+  chant.steps = chant.steps.slice(0, 3);
+  chant.steps[0].minutes = 10;
+  chant.steps[1].minutes = 15;
+  chant.steps[2].minutes = 25;
+  rest.time = "10:20–10:25";
+  school.time = "10:25–10:55";
+  school.steps[0].minutes = 5;
+  school.steps[1].minutes = 5;
+  school.steps[2].minutes = 20;
+  exam.time = "10:55–11:15";
+  exam.title = "Short exam, A or B (6 questions)";
+  exam.expectedMinutes = 8;
+  exam.maxMinutes = 15;
+  exam.instruction = "Put the sheet away. Submit when you finish. Then the day is done.";
+  return plan;
 }
 
 const TIMES = {
@@ -1814,11 +1845,11 @@ export const UPCOMING_PLANS: Record<string, DayPlan> = {
     },
     { verse: "Exodus 36:8–13, in order", job: "The first half, verse into verse. Shadow once, then solo once. Send one recording of the half to Dad." },
   ),
-  "2026-12-16": halfMorning(
+  "2026-12-16": shorterMorning(halfMorning(
     {
-      material: "Wednesday • Day 65 short triangle sheet",
+      material: "Wednesday • Day 65 triangle sheet (6 problems)",
       fromDad:
-        "Yesterday was signs. Today is the one other place answers slipped: the half in triangle area. At 12:00 you are done.",
+        "You asked for a shorter day, and you got it: 9:30 to 11:15. Same idea, less of it: the half in triangle area.",
       deeper: "If you finish early, draw one rectangle and cut it into two triangles.",
       introduction: {
         newToday: "Triangle area as half of a rectangle.",
@@ -1837,7 +1868,7 @@ export const UPCOMING_PLANS: Record<string, DayPlan> = {
       practice: {
         title: "The sheet",
         finish: "Finish the sheet. Write ÷ 2 before you multiply.",
-        finishDone: "All 8 answers are written.",
+        finishDone: "All 6 answers are written.",
         check: "Check with the answer side.",
         checkDone: "Every answer is marked or circled.",
         correct: "Redo a miss once. Then leave it.",
@@ -1854,7 +1885,7 @@ export const UPCOMING_PLANS: Record<string, DayPlan> = {
       },
     },
     { verse: "Exodus 36:14–19, in order", job: "The second half, with two twins. First recording of 36:16 to 36:19. Send one recording of the half to Dad." },
-  ),
+  )),
   "2026-12-17": halfMorning(
     {
       material: "Thursday • Day 66 short percent sheet",

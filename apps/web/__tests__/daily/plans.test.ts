@@ -29,7 +29,7 @@ describe("canonical daily plans", () => {
           const [h, m] = part.split(":").map(Number);
           return h * 60 + m;
         });
-        const span = plan?.scheduledEndTime === "12:00" ? end - start : 40;
+        const span = ["12:00", "11:15"].includes(plan?.scheduledEndTime ?? "") ? end - start : 40;
         expect(minutes, `${day.date} ${block.time}`).toBe(span);
         for (const step of block.steps) {
           expect(step.minutes).toBeGreaterThan(0);

@@ -61,12 +61,17 @@ function world(key: "a" | "b"): Question[] {
   ];
 }
 
-const build = (key: "a" | "b", data: { area: number[][]; rect: number[][]; missing: number[][] }) => [
-  ...data.rect.map(([b, h], i) => rectQ(`${key}-r${i + 1}`, b, h)),
-  ...data.area.map(([b, h], i) => areaQ(`${key}-t${i + 1}`, b, h)),
-  ...data.missing.map(([a, b], i) => missingQ(`${key}-m${i + 1}`, a, b)),
-  ...world(key),
-];
+// Shorter day (Adam asked): 4 triangle questions and 2 World, instead of 6 and 4.
+const build = (key: "a" | "b", data: { area: number[][]; rect: number[][]; missing: number[][] }) => {
+  const w = world(key);
+  return [
+    ...data.rect.slice(0, 1).map(([b, h], i) => rectQ(`${key}-r${i + 1}`, b, h)),
+    ...data.area.map(([b, h], i) => areaQ(`${key}-t${i + 1}`, b, h)),
+    ...data.missing.slice(0, 1).map(([a, b], i) => missingQ(`${key}-m${i + 1}`, a, b)),
+    w[0],
+    w[2],
+  ];
+};
 
 export const day20261216: Day = {
   date: DATE,

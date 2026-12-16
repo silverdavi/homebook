@@ -847,16 +847,16 @@ def tri_half_set(rng):
 def tri_half_practice(rng):
     v = triangle_set(rng)
     problems = (
-        [(f"Rectangle {b} × {h} cut in 2. One triangle?", f"{b * h // 2} cm²") for b, h in v["rect"][:3]]
+        [(f"Rectangle {b} × {h} cut in 2. One triangle?", f"{b * h // 2} cm²") for b, h in v["rect"][:2]]
         + [(f"Triangle: base {b}, height {h}. Area?", f"{b * h // 2} cm²") for b, h in v["area"][:3]]
-        + [(f"Triangle area {a}, base {b}. Height?", f"{2 * a // b} cm") for a, b in v["missing"][:2]]
+        + [(f"Triangle area {a}, base {b}. Height?", f"{2 * a // b} cm") for a, b in v["missing"][:1]]
     )
-    (b1, h1), (b4, h4) = v["rect"][0], v["area"][0]
-    a7, b7 = v["missing"][0]
+    (b1, h1), (b3, h3) = v["rect"][0], v["area"][0]
+    a6, b6 = v["missing"][0]
     guided = {
         1: f"rectangle {b1} × {h1} = __;  half = __",
-        4: f"{b4} × {h4} = __;  ÷ 2 = __  (do not forget the half)",
-        7: f"{a7} × 2 = __;  ÷ {b7} = __",
+        3: f"{b3} × {h3} = __;  ÷ 2 = __  (do not forget the half)",
+        6: f"{a6} × 2 = __;  ÷ {b6} = __",
     }
     return problems, guided
 
